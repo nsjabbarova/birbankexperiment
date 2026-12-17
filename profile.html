@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff0f3">
+<title>Profile · prototype</title>
+<style>
+:root{
+  --bg:#fff8f9; --card:#fff; --ink:#2b1a20; --muted:#8a6f77; --line:#f6e6ea;
+  --brand:#f0526a; --brand-ink:#d93a54; --soft:#ffe8ec; --hdr1:#fff0f3; --hdr2:#ffd9e0;
+  --ok:#17a672; --radius:18px; --shadow:0 1px 2px rgba(220,70,100,.06),0 6px 20px rgba(220,70,100,.08);
+  --page:#f6e6ea;
+}
+[data-theme="dark"]{
+  --bg:#1b1b1c; --card:#272728; --ink:#f4f4f5; --muted:#a4a4aa; --line:#38383b;
+  --brand:#ff4560; --brand-ink:#ff6b80; --soft:#3a2328; --hdr1:#1b1b1c; --hdr2:#1b1b1c;
+  --shadow:0 0 0 1px #333; --page:#0f0f10;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--page);color:var(--ink);line-height:1.35}
+button{font:inherit;color:inherit}
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:60px;position:relative}
+header{background:linear-gradient(160deg,var(--hdr1),var(--hdr2));padding:16px 16px 14px;display:flex;align-items:center;gap:10px}
+header h1{flex:1;text-align:center;font-size:18px;margin:0}
+.round{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;font-size:16px;text-decoration:none;color:var(--ink)}
+main{padding:0 14px;display:grid;gap:16px}
+.card{background:var(--card);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+h2.sec{font-size:15px;color:var(--muted);margin:10px 4px -6px;font-weight:700}
+.muted{color:var(--muted)}
+/* account */
+.acc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.acc-top small{color:var(--muted);font-size:14px}
+.acc-top b.name{display:block;font-size:19px;margin-top:6px}
+.avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--brand),#ff9bab);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px;position:relative;flex:none}
+.avatar i{position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:var(--ok);color:#fff;font-style:normal;font-size:12px;display:grid;place-items:center;border:2px solid var(--card)}
+.chips{display:flex;gap:8px;margin-top:12px}
+.chipb{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:10px 8px;font-weight:600;font-size:14px;text-align:center;cursor:pointer}
+.link{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:12px;padding-top:12px;color:var(--muted);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;font-size:15px}
+/* rewards hero */
+.hero{background:linear-gradient(135deg,var(--brand),#ff8a9b);color:#fff;border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.hero .lv{display:flex;justify-content:space-between;align-items:center;font-size:13px;opacity:.95;font-weight:700}
+.hero .pts{font-size:34px;font-weight:800;margin:6px 0 2px}
+.hero .pts small{font-size:15px;font-weight:700;opacity:.9}
+.bar{height:8px;background:rgba(255,255,255,.35);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar>i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .4s}
+.hero .sub{font-size:12.5px;opacity:.95}
+.hero .btns{display:flex;gap:8px;margin-top:12px}
+.hbtn{flex:1;border:0;border-radius:12px;padding:11px;font-weight:700;font-size:14px;cursor:pointer;background:#fff;color:var(--brand-ink)}
+.hbtn.ghost{background:rgba(255,255,255,.22);color:#fff}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{background:var(--card);border:0;border-radius:16px;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;box-shadow:var(--shadow);position:relative;font-size:12px;font-weight:600;text-align:center}
+.tile .e{width:42px;height:42px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:21px}
+.dot{position:absolute;top:6px;right:10px;min-width:18px;height:18px;border-radius:99px;background:var(--brand);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px}
+/* rows */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;cursor:pointer;text-align:left;min-height:118px}
+.box .e{font-size:26px;color:var(--brand)}
+.box b{display:block;margin-top:8px}
+.box span{font-size:13px;color:var(--muted)}
+.list{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.item{display:flex;align-items:center;gap:12px;padding:13px 14px;width:100%;border:0;background:none;text-align:left;cursor:pointer;text-decoration:none;color:var(--ink)}
+.item+.item{border-top:1px solid var(--line)}
+.item .e{width:38px;height:38px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:18px;flex:none}
+.item .g{flex:1;min-width:0}
+.item b{display:block;font-size:15.5px}
+.item span.s{font-size:12.5px;color:var(--muted)}
+.item .c{color:var(--muted);font-size:18px}
+/* mission */
+.mbar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px}
+.mbar>i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.btn{border:0;border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px;cursor:pointer;background:var(--soft);color:var(--brand-ink)}
+.btn.primary{background:var(--brand);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.block{width:100%;padding:13px;font-size:15px}
+.pill{font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--soft);color:var(--brand-ink);white-space:nowrap}
+/* sheet */
+.overlay{position:fixed;inset:0;background:rgba(20,8,12,.5);z-index:30;display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{width:100%;max-width:430px;max-height:90vh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:8px 16px 28px;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.grab{width:40px;height:4px;border-radius:9px;background:var(--line);margin:4px auto 10px}
+.sh-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sh-h h3{margin:0;font-size:19px}
+.x{width:34px;height:34px;border-radius:50%;border:0;background:var(--card);cursor:pointer;font-size:15px}
+.stack{display:grid;gap:10px}
+.row{display:flex;align-items:center;gap:12px}
+.row .g{flex:1;min-width:0}
+.row b{display:block;font-size:15px}
+.row small{color:var(--muted);font-size:12.5px}
+.opt{display:flex;gap:8px;flex-wrap:wrap}
+.o{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:8px 13px;font-weight:600;font-size:13.5px;cursor:pointer}
+.o.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.o:disabled{opacity:.45;cursor:not-allowed}
+.movie{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:10px;cursor:pointer;width:100%;text-align:left}
+.movie.on{border-color:var(--brand);background:var(--soft)}
+.poster{width:46px;height:60px;border-radius:10px;background:linear-gradient(160deg,#ffb3c0,#f0526a);display:grid;place-items:center;font-size:24px;flex:none}
+.lbl{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin:8px 2px 6px}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:18px;font-weight:700;cursor:pointer;color:var(--brand-ink)}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:17px;padding:10px 2px}
+.ticket{background:var(--card);border-radius:20px;padding:16px;text-align:center;box-shadow:var(--shadow);border:1px dashed var(--brand)}
+.ticket svg{width:150px;height:150px;color:var(--ink);background:#fff;border-radius:10px;padding:8px;margin:10px auto 6px;display:block}
+.ticket code{font-size:16px;letter-spacing:.12em;font-weight:800}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:6px 0 12px}
+.days i{aspect-ratio:1;border-radius:50%;background:var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--muted);font-weight:700}
+.days i.f{background:var(--brand);color:#fff}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.badge{background:var(--card);border-radius:16px;padding:12px 6px;text-align:center;box-shadow:var(--shadow);font-size:12px}
+.badge .e{font-size:30px;display:block;margin-bottom:4px}
+.badge.lock{opacity:.45;filter:grayscale(1)}
+.badge b{display:block;font-size:12.5px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);background:#1b1b1c;color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;opacity:0;transition:.25s;z-index:60;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.foot{text-align:center;font-size:12px;color:var(--muted);padding:4px}
+@media (min-width:431px){.app{box-shadow:0 0 40px rgba(0,0,0,.15)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="round" href="index.html" aria-label="Back">‹</a>
+    <h1>Profile</h1>
+    <button class="round" data-act="theme" aria-label="Switch light and dark theme" id="themeBtn">🌙</button>
+  </header>
+  <main id="page"></main>
+</div>
+
+<div class="overlay" id="ov" aria-hidden="true"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+var KEY = "profile-proto-v1";
+
+/* ---------- helpers ---------- */
+function pad(n){ return n<10 ? "0"+n : ""+n; }
+function dkey(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function addDays(n){ var d = new Date(); d.setDate(d.getDate()+n); return d; }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function money(n){ return n.toFixed(2); }
+function rid(len){ var a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s=""; for(var i=0;i<len;i++) s+=a[Math.floor(Math.random()*a.length)]; return s; }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+/* ---------- data ---------- */
+var PROFILE = { name:"Demo User", phone:"+994 50 000 00 00", cif:"0000000" };
+var POINTS_PER_AZN = 10;
+var LV = [{n:"Silver",min:0,ico:"🥈"},{n:"Gold",min:1500,ico:"🥇"},{n:"Platinum",min:4000,ico:"💎"}];
+
+var MOVIES = [
+  { t:"The Last Lighthouse", g:"Drama · 2h 05m", e:"🌊", times:["14:30","17:15","20:00","22:30"] },
+  { t:"Caspian Run",         g:"Action · 1h 52m", e:"🏎️", times:["13:00","16:20","19:10","21:45"] },
+  { t:"Neon Orchard",        g:"Sci-fi · 2h 10m", e:"🌌", times:["15:00","18:00","21:00"] },
+  { t:"Family Day Out",      g:"Animation · 1h 35m", e:"🎈", times:["11:00","13:15","15:30","17:45"] }
+];
+var SEAT_PRICE = 12;
+
+var REWARDS = [
+  { id:"coffee", e:"☕", t:"Free coffee",           d:"Any partner café",       cost:300 },
+  { id:"topup",  e:"📱", t:"3 AZN mobile top-up",   d:"Added to your number",   cost:350 },
+  { id:"taxi",   e:"🚕", t:"5 AZN taxi credit",     d:"Valid for 30 days",      cost:500 },
+  { id:"movie",  e:"🎬", t:"Cinema ticket 2D",      d:"One seat, any session",  cost:800 },
+  { id:"gift",   e:"🎁", t:"20 AZN gift card",      d:"Online and in stores",   cost:2000 }
+];
+
+function defaultMissions(){ return [
+  { id:"m1", t:"Pay with your card 3 times", g:3, p:2, r:50,  done:false },
+  { id:"m2", t:"Send a transfer to a friend", g:1, p:1, r:30,  done:false },
+  { id:"m3", t:"Pay a bill or top up your phone", g:1, p:0, r:40, done:false },
+  { id:"m4", t:"Review your notification settings", g:1, p:0, r:25, done:false, link:"index.html" }
+]; }
+
+function defaults(){
+  return {
+    points:1240, xp:1240, theme:"light",
+    streak:{ count:3, last:dkey(addDays(-1)) },
+    claimedTotal:0, friends:0, invite:"BIR-"+rid(5),
+    missions:defaultMissions(), tickets:[], vouchers:[],
+    log:[{ t:"Welcome bonus", p:100, d:dkey(addDays(-7)) }],
+    seen:["first"]
+  };
+}
+
+var S = load();
+function load(){
+  try{ var raw = localStorage.getItem(KEY); if(raw){ return Object.assign(defaults(), JSON.parse(raw)); } }catch(e){}
+  return defaults();
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+/* ---------- logic ---------- */
+function level(){
+  var i = 0; LV.forEach(function(l,j){ if(S.xp >= l.min) i = j; });
+  var cur = LV[i], nx = LV[i+1];
+  return { cur:cur, next:nx, pct: nx ? Math.max(3,Math.round((S.xp-cur.min)/(nx.min-cur.min)*100)) : 100 };
+}
+function earn(n, why){
+  S.points += n; S.xp += n;
+  S.log.unshift({ t:why, p:n, d:dkey(new Date()) });
+  if(S.log.length > 50) S.log.length = 50;
+}
+function spend(n, why){
+  S.points -= n;
+  S.log.unshift({ t:why, p:-n, d:dkey(new Date()) });
+}
+var BADGES = [
+  { id:"first",  e:"👋", t:"First steps",   d:"Open your profile",           ok:function(){return true;} },
+  { id:"movie",  e:"🍿", t:"Movie buff",    d:"Buy a cinema ticket",         ok:function(){return S.tickets.length>=1;} },
+  { id:"mis3",   e:"🎯", t:"Mission pro",   d:"Claim 3 missions",            ok:function(){return S.claimedTotal>=3;} },
+  { id:"str7",   e:"🔥", t:"7-day streak",  d:"Check in 7 days in a row",    ok:function(){return S.streak.count>=7;} },
+  { id:"saver",  e:"🛍️", t:"Smart saver",   d:"Redeem a reward",             ok:function(){return S.vouchers.length>=1;} },
+  { id:"gold",   e:"🥇", t:"Gold member",   d:"Reach 1,500 lifetime points", ok:function(){return S.xp>=1500;} },
+  { id:"friend", e:"🤝", t:"Connector",     d:"Invite a friend",             ok:function(){return S.friends>=1;} },
+  { id:"plat",   e:"💎", t:"Platinum",      d:"Reach 4,000 lifetime points", ok:function(){return S.xp>=4000;} },
+  { id:"rich",   e:"🏦", t:"Big spender",   d:"Redeem 3 rewards",            ok:function(){return S.vouchers.length>=3;} }
+];
+function checkBadges(){
+  BADGES.forEach(function(b){
+    if(b.ok() && S.seen.indexOf(b.id) < 0){ S.seen.push(b.id); toast("🏆 Achievement unlocked: "+b.t); }
+  });
+}
+function claimable(){ return S.missions.filter(function(m){ return m.p >= m.g && !m.done; }).length; }
+function checkedToday(){ return S.streak.last === dkey(new Date()); }
+
+/* ---------- ui state ---------- */
+var sheet = null;                    // current sheet type
+var cin = { movie:0, day:0, time:"", seats:2, pay:"card" };
+var shown = null;                    // ticket id being shown
+
+function toast(m){
+  var t = document.getElementById("toast");
+  t.textContent = m; t.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+}
+
+/* ---------- pseudo-QR (decorative, not scannable) ---------- */
+function qr(code){
+  var n = 21, seed = 7, i, x, y, out = "";
+  for(i=0;i<code.length;i++) seed = (seed*31 + code.charCodeAt(i)) >>> 0;
+  function rnd(){ seed = (seed*1664525 + 1013904223) >>> 0; return seed/4294967296; }
+  function finder(x,y){ return (x<8&&y<8) || (x>12&&y<8) || (x<8&&y>12); }
+  for(y=0;y<n;y++) for(x=0;x<n;x++){
+    if(finder(x,y)) continue;
+    if(rnd() > .52) out += '<rect x="'+x+'" y="'+y+'" width="1" height="1"/>';
+  }
+  [[0,0],[14,0],[0,14]].forEach(function(p){
+    out += '<rect x="'+p[0]+'" y="'+p[1]+'" width="7" height="7"/><rect x="'+(p[0]+1)+'" y="'+(p[1]+1)+'" width="5" height="5" fill="#fff"/><rect x="'+(p[0]+2)+'" y="'+(p[1]+2)+'" width="3" height="3"/>';
+  });
+  return '<svg viewBox="0 0 21 21" fill="currentColor" role="img" aria-label="Ticket code" shape-rendering="crispEdges">'+out+'</svg>';
+}
+
+/* ---------- page ---------- */
+function renderPage(){
+  var L = level(), nm = claimable();
+  var top = S.missions.filter(function(m){ return !m.done; })[0];
+  var h = "";
+
+  h += '<section class="card"><div class="acc-top"><div><small>◇ ID account</small><b class="name">'+esc(PROFILE.name)+'</b></div>'+
+       '<div class="avatar">'+esc(PROFILE.name.charAt(0))+'<i>✓</i></div></div>'+
+       '<div class="chips"><div class="chipb">'+esc(PROFILE.phone)+'</div>'+
+       '<button class="chipb" data-act="copy" data-v="'+esc(PROFILE.cif)+'" aria-label="Copy CIF">CIF: '+esc(PROFILE.cif)+' ⧉</button></div>'+
+       '<button class="link" data-act="toast" data-v="Personal data screen: demo">My personal data and permissions <span>›</span></button></section>';
+
+  h += '<section class="hero"><div class="lv"><span>'+L.cur.ico+' '+L.cur.n+' member</span><span>'+(L.next?'Next: '+L.next.n:'Top level')+'</span></div>'+
+       '<div class="pts">'+S.points.toLocaleString("en-US")+' <small>points</small></div>'+
+       '<div class="bar"><i style="width:'+L.pct+'%"></i></div>'+
+       '<div class="sub">'+(L.next ? (L.next.min-S.xp)+' more points to '+L.next.n : 'You have reached the highest level')+' · 10 points = 1 AZN</div>'+
+       '<div class="btns"><button class="hbtn" data-act="open" data-v="rewards">Redeem</button><button class="hbtn ghost" data-act="open" data-v="missions">Earn more</button></div></section>';
+
+  h += '<h2 class="sec">Quick actions</h2><div class="grid">'+
+    tile("🎬","Cinema","cinema")+
+    tile("🎁","Rewards","rewards")+
+    tile("🎯","Missions","missions", nm)+
+    tile("🏆","Achievements","badges")+
+    tile("📅","Check-in","checkin", checkedToday()?0:1)+
+    tile("👥","Invite","invite")+
+    tile("🎟️","My tickets","tickets", S.tickets.length)+
+    tile("🧾","Points history","history")+'</div>';
+
+  if(top){
+    var pct = Math.min(100, Math.round(top.p/top.g*100));
+    h += '<section class="card"><div class="row"><div class="g"><span class="pill">Mission · +'+top.r+' pts</span><b style="display:block;margin-top:6px">'+esc(top.t)+'</b>'+
+         '<div class="mbar"><i style="width:'+pct+'%"></i></div><small class="muted">'+top.p+' / '+top.g+'</small></div>'+
+         '<button class="btn primary" data-act="'+(top.p>=top.g?'claim':'do')+'" data-v="'+top.id+'">'+(top.p>=top.g?'Claim':'Go')+'</button></div></section>';
+  }
+
+  h += '<h2 class="sec">Orders</h2><div class="two">'+
+       '<button class="box" data-act="toast" data-v="My trips: demo"><div class="e">🧳</div><b>My trips</b><span>Air tickets and bookings</span></button>'+
+       '<button class="box" data-act="toast" data-v="Documents delivery: demo"><div class="e">📄</div><b>Documents delivery</b><span>Order and collection of documents</span></button></div>';
+
+  h += '<h2 class="sec">Contracts and agreements</h2><div class="list">'+
+       item("🖊️","My contracts","Documents and agreements to sign at the branch","toast","My contracts: demo")+'</div>';
+
+  h += '<h2 class="sec">Permissions and consents</h2><div class="list">'+
+       item("⚖️","My delegations","Given and received authorities","toast","My delegations: demo")+
+       item("🏛️","Open Banking","Added cards and accounts from other banks","toast","Open Banking: demo")+'</div>';
+
+  h += '<h2 class="sec">Account and settings</h2><div class="list">'+
+       '<a class="item" href="index.html"><div class="e">🔔</div><div class="g"><b>Notifications</b><span class="s">Push, SMS, quiet hours</span></div><span class="c">›</span></a>'+
+       item("📱","Application settings","Language, security, biometrics","toast","Application settings: demo")+
+       item("🔄","Reset demo data","Start over with default points and missions","reset","")+'</div>';
+
+  h += '<div class="foot">Prototype · demo data, saved on this device only</div>';
+  document.getElementById("page").innerHTML = h;
+  document.getElementById("themeBtn").textContent = S.theme === "dark" ? "☀️" : "🌙";
+}
+function tile(e,t,v,n){ return '<button class="tile" data-act="open" data-v="'+v+'"><span class="e">'+e+'</span>'+t+(n?'<span class="dot">'+n+'</span>':'')+'</button>'; }
+function item(e,t,s,act,v){ return '<button class="item" data-act="'+act+'" data-v="'+esc(v)+'"><div class="e">'+e+'</div><div class="g"><b>'+esc(t)+'</b><span class="s">'+esc(s)+'</span></div><span class="c">›</span></button>'; }
+
+/* ---------- sheets ---------- */
+function head(t){ return '<div class="grab"></div><div class="sh-h"><h3>'+t+'</h3><button class="x" data-act="close" aria-label="Close">✕</button></div>'; }
+
+function dayLabel(i){ if(i===0) return "Today"; if(i===1) return "Tomorrow"; var d=addDays(i); return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()]+" "+d.getDate(); }
+function cinTotal(){ return cin.seats * SEAT_PRICE; }
+
+function sheetCinema(){
+  var m = MOVIES[cin.movie], total = cinTotal(), need = total*POINTS_PER_AZN;
+  var cash = Math.floor(need*0.03);
+  if(m.times.indexOf(cin.time) < 0) cin.time = "";
+  var h = head("🎬 Cinema tickets");
+  h += '<div class="lbl">Movie</div><div class="stack">'+MOVIES.map(function(x,i){
+    return '<button class="movie '+(i===cin.movie?'on':'')+'" data-act="cmovie" data-v="'+i+'"><div class="poster">'+x.e+'</div><div><b>'+esc(x.t)+'</b><br><small class="muted">'+esc(x.g)+'</small></div></button>';
+  }).join("")+'</div>';
+  h += '<div class="lbl">Day</div><div class="opt">'+[0,1,2,3].map(function(i){ return '<button class="o '+(cin.day===i?'on':'')+'" data-act="cday" data-v="'+i+'">'+dayLabel(i)+'</button>'; }).join("")+'</div>';
+  h += '<div class="lbl">Session</div><div class="opt">'+m.times.map(function(t){ return '<button class="o '+(cin.time===t?'on':'')+'" data-act="ctime" data-v="'+t+'">'+t+'</button>'; }).join("")+'</div>';
+  h += '<div class="lbl">Seats</div><div class="stepper"><button data-act="cseat" data-v="-1" aria-label="Fewer seats">−</button><b>'+cin.seats+'</b><button data-act="cseat" data-v="1" aria-label="More seats">+</button><small class="muted">'+SEAT_PRICE+' AZN each</small></div>';
+  h += '<div class="lbl">Pay with</div><div class="opt"><button class="o '+(cin.pay==="card"?'on':'')+'" data-act="cpay" data-v="card">💳 Card · +'+cash+' pts</button>'+
+       '<button class="o '+(cin.pay==="points"?'on':'')+'" data-act="cpay" data-v="points" '+(S.points<need?'disabled':'')+'>⭐ '+need+' points</button></div>';
+  h += '<div class="total"><span>Total</span><span>'+(cin.pay==="points"? need+' pts' : money(total)+' AZN')+'</span></div>';
+  h += '<button class="btn primary block" data-act="cbuy" '+(cin.time?'':'disabled')+'>'+(cin.time?'Buy tickets':'Choose a session')+'</button>';
+  return h;
+}
+function ticketView(t){
+  return '<div class="ticket"><b>'+esc(t.movie)+'</b><br><small class="muted">'+esc(t.when)+' · '+t.seats+' seat'+(t.seats>1?'s':'')+' · '+esc(t.paid)+'</small>'+qr(t.code)+'<code>'+esc(t.code)+'</code><br><small class="muted">Demo code. Not a real ticket.</small></div>';
+}
+function sheetTickets(){
+  var h = head("🎟️ My tickets");
+  if(shown){
+    var t = S.tickets.filter(function(x){return x.code===shown;})[0];
+    if(t) return h + ticketView(t) + '<div style="height:10px"></div><button class="btn block" data-act="open" data-v="tickets-list">All tickets</button>';
+  }
+  if(!S.tickets.length) return h + '<p class="muted">No tickets yet.</p><button class="btn primary block" data-act="open" data-v="cinema">Book a movie</button>';
+  return h + '<div class="stack">'+S.tickets.map(function(t){
+    return '<button class="movie" data-act="tshow" data-v="'+esc(t.code)+'"><div class="poster">🎟️</div><div><b>'+esc(t.movie)+'</b><br><small class="muted">'+esc(t.when)+' · '+t.seats+' seats</small></div></button>';
+  }).join("")+'</div>';
+}
+function sheetRewards(){
+  var h = head("🎁 Rewards")+'<div class="card row" style="margin-bottom:12px"><div class="g"><small class="muted">Your balance</small><b style="font-size:20px">'+S.points.toLocaleString("en-US")+' points</b></div></div><div class="stack">';
+  h += REWARDS.map(function(r){
+    return '<div class="card row"><div class="item" style="padding:0;cursor:default"><div class="e">'+r.e+'</div></div><div class="g"><b>'+esc(r.t)+'</b><small>'+esc(r.d)+'</small></div><button class="btn primary" data-act="redeem" data-v="'+r.id+'" '+(S.points<r.cost?'disabled':'')+'>'+r.cost+' pts</button></div>';
+  }).join("")+'</div>';
+  if(S.vouchers.length){
+    h += '<div class="lbl" style="margin-top:16px">My vouchers</div><div class="stack">'+S.vouchers.map(function(v){
+      return '<div class="card row"><div class="g"><b>'+esc(v.t)+'</b><small>Code '+esc(v.code)+'</small></div>'+
+             (v.used?'<span class="pill">Used</span>':'<button class="btn" data-act="usev" data-v="'+esc(v.code)+'">Mark used</button>')+'</div>';
+    }).join("")+'</div>';
+  }
+  return h;
+}
+function sheetMissions(){
+  var h = head("🎯 Missions")+'<div class="stack">';
+  h += S.missions.map(function(m){
+    var pct = Math.min(100,Math.round(m.p/m.g*100)), ready = m.p>=m.g;
+    var btn = m.done ? '<span class="pill">Claimed ✓</span>' :
+      ready ? '<button class="btn primary" data-act="claim" data-v="'+m.id+'">Claim +'+m.r+'</button>' :
+      (m.link ? '<a class="btn" style="text-decoration:none" href="'+m.link+'" data-act="visit" data-v="'+m.id+'">Open</a>' : '<button class="btn" data-act="do" data-v="'+m.id+'">Do it</button>');
+    return '<div class="card"><div class="row"><div class="g"><b>'+esc(m.t)+'</b><small>+'+m.r+' points · '+m.p+' / '+m.g+'</small><div class="mbar"><i style="width:'+pct+'%"></i></div></div>'+btn+'</div></div>';
+  }).join("")+'</div><p class="muted" style="font-size:12px">In this demo, "Do it" simulates completing the action.</p>';
+  return h;
+}
+function sheetBadges(){
+  var got = BADGES.filter(function(b){return b.ok();}).length;
+  return head("🏆 Achievements")+'<p class="muted" style="margin-top:-4px">'+got+' of '+BADGES.length+' unlocked</p><div class="badges">'+BADGES.map(function(b){
+    return '<div class="badge '+(b.ok()?'':'lock')+'"><span class="e">'+b.e+'</span><b>'+esc(b.t)+'</b>'+esc(b.d)+'</div>';
+  }).join("")+'</div>';
+}
+function sheetCheckin(){
+  var c = S.streak.count % 7, done = checkedToday();
+  var days = ""; for(var i=1;i<=7;i++){ var f = done ? (c===0 ? true : i<=c) : i<=c; if(done && c===0) f = true; days += '<i class="'+(f?'f':'')+'">'+(i===7?'🎁':i)+'</i>'; }
+  return head("📅 Daily check-in")+'<p class="muted" style="margin-top:-4px">Current streak: <b>'+S.streak.count+' day'+(S.streak.count===1?'':'s')+'</b></p><div class="days">'+days+'</div>'+
+    '<p class="muted" style="font-size:13px">+10 points a day. Day 7 gives a +100 bonus. Miss a day and the streak restarts.</p>'+
+    '<button class="btn primary block" data-act="checkin" '+(done?'disabled':'')+'>'+(done?'Come back tomorrow':'Check in · +10 pts')+'</button>';
+}
+function sheetInvite(){
+  return head("👥 Invite friends")+'<div class="card" style="text-align:center"><div style="font-size:40px">🤝</div><b>You and your friend get 100 points</b><p class="muted" style="font-size:13px">After their first card payment.</p>'+
+    '<div class="chipb" style="margin:8px 0;font-size:18px;letter-spacing:.1em">'+esc(S.invite)+'</div>'+
+    '<div class="row"><button class="btn primary" style="flex:1" data-act="copy" data-v="'+esc(S.invite)+'">Copy code</button><button class="btn" style="flex:1" data-act="share">Share</button></div></div>'+
+    '<p class="muted" style="font-size:13px">Friends joined: <b>'+S.friends+'</b></p><button class="btn block" data-act="friend">Simulate: a friend joined</button>';
+}
+function sheetHistory(){
+  return head("🧾 Points history")+(S.log.length ? '<div class="stack">'+S.log.map(function(l){
+    return '<div class="card row"><div class="g"><b>'+esc(l.t)+'</b><small>'+esc(l.d)+'</small></div><b style="color:'+(l.p>0?'var(--ok)':'var(--brand-ink)')+'">'+(l.p>0?'+':'')+l.p+'</b></div>';
+  }).join("")+'</div>' : '<p class="muted">Nothing here yet.</p>');
+}
+
+function renderSheet(){
+  var ov = document.getElementById("ov"), el = document.getElementById("sheet");
+  if(!sheet){ ov.classList.remove("open"); ov.setAttribute("aria-hidden","true"); return; }
+  var map = { cinema:sheetCinema, tickets:sheetTickets, rewards:sheetRewards, missions:sheetMissions, badges:sheetBadges, checkin:sheetCheckin, invite:sheetInvite, history:sheetHistory };
+  var top = el.scrollTop;
+  el.innerHTML = map[sheet]();
+  el.scrollTop = top;
+  ov.classList.add("open"); ov.setAttribute("aria-hidden","false");
+}
+function openSheet(t){
+  if(t === "tickets-list"){ shown = null; t = "tickets"; }
+  else if(t === "tickets"){ shown = null; }
+  sheet = t; renderSheet();
+  document.getElementById("sheet").scrollTop = 0;
+}
+function closeSheet(){ sheet = null; shown = null; renderSheet(); renderPage(); }
+function refresh(){ save(); checkBadges(); save(); renderPage(); renderSheet(); }
+
+/* ---------- actions ---------- */
+function mission(id){ return S.missions.filter(function(m){return m.id===id;})[0]; }
+
+var ACTIONS = {
+  open:function(v){ openSheet(v); },
+  close:closeSheet,
+  theme:function(){ S.theme = S.theme==="dark" ? "light" : "dark"; applyTheme(); refresh(); },
+  toast:function(v){ toast(v); },
+  copy:function(v){
+    function ok(){ toast("Copied: "+v); }
+    try{ navigator.clipboard.writeText(v).then(ok, ok); }catch(e){ ok(); }
+  },
+  share:function(){
+    var text = "Join me on the app, use my code "+S.invite;
+    try{ if(navigator.share){ navigator.share({ text:text }); return; } }catch(e){}
+    ACTIONS.copy(S.invite);
+  },
+  friend:function(){ S.friends++; earn(100,"Friend joined"); toast("+100 points"); refresh(); },
+  checkin:function(){
+    if(checkedToday()) return;
+    var y = dkey(addDays(-1));
+    S.streak.count = (S.streak.last===y) ? S.streak.count+1 : 1;
+    S.streak.last = dkey(new Date());
+    var bonus = S.streak.count % 7 === 0 ? 100 : 0;
+    earn(10+bonus, bonus ? "7-day streak bonus" : "Daily check-in");
+    toast("+"+(10+bonus)+" points"); refresh();
+  },
+  "do":function(v){ var m = mission(v); if(m && m.p<m.g){ m.p++; toast(m.p>=m.g ? "Mission complete! Claim your reward." : "Progress "+m.p+"/"+m.g); } refresh(); },
+  visit:function(v){ var m = mission(v); if(m){ m.p = m.g; save(); } },
+  claim:function(v){ var m = mission(v); if(m && m.p>=m.g && !m.done){ m.done = true; S.claimedTotal++; earn(m.r,"Mission: "+m.t); toast("+"+m.r+" points"); } refresh(); },
+  redeem:function(v){
+    var r = REWARDS.filter(function(x){return x.id===v;})[0];
+    if(!r || S.points<r.cost) return;
+    spend(r.cost,"Redeemed: "+r.t);
+    S.vouchers.unshift({ t:r.t, code:"RW-"+rid(6), used:false });
+    toast("Redeemed: "+r.t); refresh();
+  },
+  usev:function(v){ S.vouchers.forEach(function(x){ if(x.code===v) x.used = true; }); refresh(); },
+  cmovie:function(v){ cin.movie = +v; cin.time = ""; renderSheet(); },
+  cday:function(v){ cin.day = +v; renderSheet(); },
+  ctime:function(v){ cin.time = v; renderSheet(); },
+  cseat:function(v){ cin.seats = Math.min(6, Math.max(1, cin.seats + +v)); renderSheet(); },
+  cpay:function(v){ cin.pay = v; renderSheet(); },
+  cbuy:function(){
+    if(!cin.time) return;
+    var total = cinTotal(), need = total*POINTS_PER_AZN, m = MOVIES[cin.movie];
+    var paid;
+    if(cin.pay==="points"){
+      if(S.points<need){ toast("Not enough points"); return; }
+      spend(need,"Cinema: "+m.t); paid = need+" points";
+    } else {
+      var cash = Math.floor(need*0.03);
+      earn(cash,"Cashback: cinema"); paid = money(total)+" AZN";
+    }
+    var t = { code:"BC-"+rid(6), movie:m.t, when:dayLabel(cin.day)+", "+cin.time, seats:cin.seats, paid:paid };
+    S.tickets.unshift(t); shown = t.code; sheet = "tickets";
+    toast("Tickets booked 🎉"); refresh();
+  },
+  tshow:function(v){ shown = v; renderSheet(); },
+  reset:function(){ if(confirm("Reset demo data?")){ var th = S.theme; S = defaults(); S.theme = th; applyTheme(); refresh(); toast("Demo data reset"); } }
+};
+
+document.addEventListener("click", function(e){
+  var t = e.target.closest("[data-act]");
+  if(t && !t.disabled){ var a = t.getAttribute("data-act"); if(ACTIONS[a]){ if(a!=="visit") e.preventDefault(); ACTIONS[a](t.getAttribute("data-v")); } return; }
+  if(e.target.id === "ov") closeSheet();
+});
+document.addEventListener("keydown", function(e){ if(e.key==="Escape" && sheet) closeSheet(); });
+
+function applyTheme(){
+  document.documentElement.setAttribute("data-theme", S.theme);
+  var m = document.querySelector('meta[name="theme-color"]'); if(m) m.content = S.theme==="dark" ? "#1b1b1c" : "#fff0f3";
+}
+
+applyTheme(); checkBadges(); save(); renderPage();
+var hash = location.hash.replace("#","");
+if(hash && ["cinema","tickets","rewards","missions","badges","checkin","invite","history"].indexOf(hash) >= 0) openSheet(hash);
+})();
+</script>
+</body>
+</html>
