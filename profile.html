@@ -135,6 +135,8 @@ h2.sec small{font-size:12.5px;color:var(--brand-ink);font-weight:700}
 .sh-h h3{margin:0;font-size:22px;letter-spacing:-.02em;font-weight:800}
 .x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px}
 .stack{display:grid;gap:10px}
+.rico{width:46px;height:46px;border-radius:15px;background:var(--soft);display:grid;place-items:center;font-size:23px;flex:none}
+.card.row .btn{flex:none;white-space:nowrap}
 .row{display:flex;align-items:center;gap:12px}
 .row .g{flex:1;min-width:0}
 .row b{display:block;font-size:15px}
@@ -487,7 +489,7 @@ function sheetTickets(){
 function sheetRewards(){
   var h = head("🎁 Rewards")+'<div class="card row" style="margin-bottom:12px"><div class="g"><small class="muted">Your balance</small><b style="font-size:20px">'+S.points.toLocaleString("en-US")+' points</b></div></div><div class="stack">';
   h += REWARDS.map(function(r){
-    return '<div class="card row"><div class="item" style="padding:0;cursor:default"><div class="e">'+r.e+'</div></div><div class="g"><b>'+esc(r.t)+'</b><small>'+esc(r.d)+'</small></div><button class="btn primary" data-act="redeem" data-v="'+r.id+'" '+(S.points<r.cost?'disabled':'')+'>'+r.cost+' pts</button></div>';
+    return '<div class="card row"><div class="rico">'+r.e+'</div><div class="g"><b>'+esc(r.t)+'</b><small>'+esc(r.d)+'</small></div><button class="btn primary" data-act="redeem" data-v="'+r.id+'" '+(S.points<r.cost?'disabled':'')+'>'+r.cost+' pts</button></div>';
   }).join("")+'</div>';
   if(S.vouchers.length){
     h += '<div class="lbl" style="margin-top:16px">My vouchers</div><div class="stack">'+S.vouchers.map(function(v){
