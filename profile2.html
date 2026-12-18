@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e0a0d">
+<meta name="theme-color" content="#120d10">
 <title>Profile hub · prototype</title>
 <style>
 :root{
   --bg:#0e0a0d; --card:#1a1317; --card2:#231a1f; --ink:#f8eff2; --muted:#a8939d; --line:rgba(255,255,255,.08);
-  --brand:#ff4d6a; --brand2:#ff8a5b; --violet:#8b7bff; --mint:#3ddc97; --gold:#ffd36b;
+  --brand:#e8788a; --brand2:#f2a58f; --violet:#f6c3b4; --mint:#b98a94; --gold:#8a6f78;
   --radius:22px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -17,9 +17,9 @@ body{font-family:ui-rounded,"SF Pro Display",system-ui,-apple-system,"Segoe UI",
 button{font:inherit;color:inherit}
 .app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;overflow:hidden;padding-bottom:110px}
 .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;animation:float 12s ease-in-out infinite}
-.b1{width:260px;height:260px;background:#ff4d6a;top:-80px;right:-80px}
+.b1{width:260px;height:260px;background:#e8788a;top:-80px;right:-80px}
 .b2{width:240px;height:240px;background:#6b4dff;top:340px;left:-120px;animation-delay:-4s;opacity:.35}
-.b3{width:220px;height:220px;background:#ff8a5b;top:1100px;right:-100px;animation-delay:-8s;opacity:.25}
+.b3{width:220px;height:220px;background:#f2a58f;top:1100px;right:-100px;animation-delay:-8s;opacity:.25}
 @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,30px)}}
 .app>*{position:relative;z-index:1}
 .app>.blob{position:absolute}
@@ -45,7 +45,7 @@ h2.sec small{font-size:12.5px;color:var(--brand);font-weight:700}
 /* member card */
 .persp{perspective:900px}
 .mcard{position:relative;border-radius:28px;padding:18px;min-height:206px;overflow:hidden;color:#fff;transform-style:preserve-3d;transition:transform .2s ease-out;
-  background:radial-gradient(120% 120% at 100% 0,#ff8a5b 0,transparent 55%),radial-gradient(100% 120% at 0 100%,#6b4dff 0,transparent 55%),linear-gradient(135deg,#3a0f22,#13060d);
+  background:radial-gradient(120% 120% at 100% 0,#f2a58f 0,transparent 55%),radial-gradient(100% 120% at 0 100%,#6b4dff 0,transparent 55%),linear-gradient(135deg,#3a0f22,#13060d);
   box-shadow:0 24px 40px -18px rgba(255,77,106,.55);border:1px solid rgba(255,255,255,.14)}
 .mcard:before{content:"";position:absolute;inset:0;background:radial-gradient(220px 220px at var(--mx,70%) var(--my,10%),rgba(255,255,255,.28),transparent 60%);mix-blend-mode:overlay;pointer-events:none}
 .mcard:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.16) 50%,transparent 60%);transform:translateX(-120%);animation:shine 7s 1.5s infinite;pointer-events:none}
@@ -142,7 +142,7 @@ h2.sec small{font-size:12.5px;color:var(--brand);font-weight:700}
 /* spin */
 .spin{display:flex;align-items:center;gap:16px}
 .wheelw{position:relative;width:150px;height:150px;flex:none}
-.wheel{width:100%;height:100%;border-radius:50%;background:conic-gradient(#ff4d6a 0 60deg,#2a1f26 60deg 120deg,#ff8a5b 120deg 180deg,#2a1f26 180deg 240deg,#8b7bff 240deg 300deg,#2a1f26 300deg 360deg);border:4px solid #fff2;transition:transform 3.6s cubic-bezier(.12,.7,.1,1);position:relative}
+.wheel{width:100%;height:100%;border-radius:50%;background:conic-gradient(#e8788a 0 60deg,#2a1f26 60deg 120deg,#f2a58f 120deg 180deg,#2a1f26 180deg 240deg,#f6c3b4 240deg 300deg,#2a1f26 300deg 360deg);border:4px solid #fff2;transition:transform 3.6s cubic-bezier(.12,.7,.1,1);position:relative}
 .wheel span{position:absolute;left:50%;top:50%;font-weight:800;font-size:13px;transform-origin:0 0}
 .pointer{position:absolute;left:50%;top:-8px;transform:translateX(-50%);width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:18px solid #fff;z-index:2;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
 .hub{position:absolute;inset:55px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:20px;border:2px solid var(--line)}
@@ -186,6 +186,27 @@ nav.nav .on:before{content:"";position:absolute;top:-7px;width:26px;height:3px;b
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .foot{text-align:center;font-size:12px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== soft palette override: rose + peach only ===== */
+:root{--brand:#e8788a;--brand2:#f2a58f;--violet:#e8788a;--mint:#f2a58f;--gold:#f2a58f;--bg:#120d10;--card:#1b1418;--card2:#251c21;--ink:#f6edf0;--muted:#a8939d;--line:rgba(255,255,255,.07)}
+.b1{background:#e8788a;opacity:.26}.b2{background:#f2a58f;opacity:.13}.b3{background:#e8788a;opacity:.13}
+.st .ring{background:conic-gradient(from 180deg,var(--brand),var(--brand2),var(--brand))}
+.st.seen .ring{background:var(--line)}
+.mcard{background:radial-gradient(120% 120% at 100% 0,rgba(242,165,143,.5) 0,transparent 55%),radial-gradient(100% 120% at 0 100%,rgba(232,120,138,.32) 0,transparent 55%),linear-gradient(135deg,#3a2029,#1a0f14);box-shadow:0 20px 36px -20px rgba(232,120,138,.5)}
+.btn{background:rgba(232,120,138,.14);color:var(--brand)}
+.btn.primary{box-shadow:0 8px 16px -8px rgba(232,120,138,.7)}
+.btn.on{background:rgba(242,165,143,.14);color:var(--brand2)}
+.pill{background:rgba(232,120,138,.16);color:var(--brand2)}
+.deal{color:var(--brand2)}
+.wheel{background:conic-gradient(#e8788a 0 60deg,#2a1f26 60deg 120deg,#f2a58f 120deg 180deg,#2a1f26 180deg 240deg,#f4b9c2 240deg 300deg,#2a1f26 300deg 360deg)}
+.bar.done i{background:linear-gradient(90deg,var(--brand2),#f7c9b9)}
+.perk .pe{background:linear-gradient(135deg,#e8788a,#f2a58f)!important}
+.perk:nth-child(even) .pe{background:linear-gradient(135deg,#f2a58f,#f6c0ae)!important}
+.pass{background:linear-gradient(135deg,#e8788a,#f2a58f)!important}
+.pass:nth-child(even){background:linear-gradient(135deg,#d9697c,#e8909a)!important}
+.story{background:linear-gradient(160deg,#e8788a,#f2a58f)!important}
+.stcta{color:#5a2332}
+nav.nav .on:before{box-shadow:0 4px 10px rgba(232,120,138,.6)}
 </style>
 </head>
 <body>
@@ -246,7 +267,7 @@ var PROFILE = { name:"Demo User", cif:"0000000" };
 var LV = [{n:"Silver",min:0},{n:"Gold",min:1500},{n:"Platinum",min:4000}];
 
 var STORIES = [
-  { id:"offers", e:"🔥", t:"Hot deals", bg:"linear-gradient(160deg,#ff4d6a,#ff8a5b)", slides:[
+  { id:"offers", e:"🔥", t:"Hot deals", bg:"linear-gradient(160deg,#e8788a,#f2a58f)", slides:[
     { e:"🎬", h:"Cinema night", p:"2 seats and 3% back in points, every Friday.", cta:"See perks", go:"perks" },
     { e:"☕", h:"Coffee on us", p:"Activate the café perk and your next one is free.", cta:"Activate", go:"perks" } ]},
   { id:"daily", e:"🎡", t:"Daily spin", bg:"linear-gradient(160deg,#6b4dff,#c06bff)", slides:[
@@ -259,10 +280,10 @@ var STORIES = [
 ];
 
 var PERKS = [
-  { id:"cafe",  e:"☕", t:"Buy 1 get 1 coffee",     d:"Partner cafés",           deal:"2 for 1", cat:"food",   tags:["food"],            g:"linear-gradient(135deg,#a0643a,#ff8a5b)" },
-  { id:"movie", e:"🎬", t:"Friday cinema night",    d:"2 seats, 3% back",        deal:"-15%",    cat:"fun",    tags:["movies"],          g:"linear-gradient(135deg,#ff4d6a,#c0306a)" },
-  { id:"flight",e:"✈️", t:"Weekend flights",        d:"Istanbul, Tbilisi, Dubai", deal:"-10%",    cat:"travel", tags:["travel"],          g:"linear-gradient(135deg,#3b82f6,#8b7bff)" },
-  { id:"gym",   e:"🏋️", t:"First month of gym",     d:"Selected fitness clubs",  deal:"-30%",    cat:"fun",    tags:["fitness"],         g:"linear-gradient(135deg,#16a37a,#3ddc97)" },
+  { id:"cafe",  e:"☕", t:"Buy 1 get 1 coffee",     d:"Partner cafés",           deal:"2 for 1", cat:"food",   tags:["food"],            g:"linear-gradient(135deg,#a0643a,#f2a58f)" },
+  { id:"movie", e:"🎬", t:"Friday cinema night",    d:"2 seats, 3% back",        deal:"-15%",    cat:"fun",    tags:["movies"],          g:"linear-gradient(135deg,#e8788a,#c0306a)" },
+  { id:"flight",e:"✈️", t:"Weekend flights",        d:"Istanbul, Tbilisi, Dubai", deal:"-10%",    cat:"travel", tags:["travel"],          g:"linear-gradient(135deg,#3b82f6,#f6c3b4)" },
+  { id:"gym",   e:"🏋️", t:"First month of gym",     d:"Selected fitness clubs",  deal:"-30%",    cat:"fun",    tags:["fitness"],         g:"linear-gradient(135deg,#16a37a,#b98a94)" },
   { id:"tech",  e:"🎧", t:"Electronics weekend",    d:"Headphones and gadgets",  deal:"-20%",    cat:"shop",   tags:["tech"],            g:"linear-gradient(135deg,#6b4dff,#c06bff)" },
   { id:"pizza", e:"🍕", t:"Free delivery",          d:"Food apps, orders 15+ AZN",deal:"Free",    cat:"food",   tags:["food"],            g:"linear-gradient(135deg,#ff9a3d,#ffcf5a)" }
 ];
@@ -270,8 +291,8 @@ var INTERESTS = [["food","🍜 Food"],["movies","🎬 Movies"],["travel","✈️
 var FILTERS = [["all","All"],["food","Food"],["fun","Fun"],["travel","Travel"],["shop","Shop"]];
 
 var SPEND = {
-  week:  { total:186, prev:-4,  cats:[["Food",38,"#ff4d6a"],["Transport",20,"#ff8a5b"],["Fun",18,"#8b7bff"],["Shopping",16,"#3ddc97"],["Bills",8,"#ffd36b"]], tip:"Food is 38% of your week. Cooking at home twice could save ~15 AZN." },
-  month: { total:842, prev:-12, cats:[["Food",31,"#ff4d6a"],["Transport",17,"#ff8a5b"],["Fun",16,"#8b7bff"],["Shopping",24,"#3ddc97"],["Bills",12,"#ffd36b"]], tip:"You spent 12% less than last month. Nice! Move the difference into a goal?" }
+  week:  { total:186, prev:-4,  cats:[["Food",38,"#e8788a"],["Transport",20,"#f2a58f"],["Fun",18,"#f6c3b4"],["Shopping",16,"#b98a94"],["Bills",8,"#8a6f78"]], tip:"Food is 38% of your week. Cooking at home twice could save ~15 AZN." },
+  month: { total:842, prev:-12, cats:[["Food",31,"#e8788a"],["Transport",17,"#f2a58f"],["Fun",16,"#f6c3b4"],["Shopping",24,"#b98a94"],["Bills",12,"#8a6f78"]], tip:"You spent 12% less than last month. Nice! Move the difference into a goal?" }
 };
 var WHEEL = [5,20,10,50,10,100];   // points per 60deg segment
 
@@ -279,7 +300,7 @@ function defaults(){ return {
   points:1240, xp:1240, seen:[], period:"month", filter:"all", wfilter:"all", roundup:true, spin:"",
   interests:["movies","food"], activated:[],
   passes:[
-    { id:"p1", type:"cinema",     e:"🎬", t:"The Last Lighthouse", s:"Today · 20:00 · 2 seats",    code:"BC-7K2M9Q", g:"linear-gradient(135deg,#ff4d6a,#8b7bff)" },
+    { id:"p1", type:"cinema",     e:"🎬", t:"The Last Lighthouse", s:"Today · 20:00 · 2 seats",    code:"BC-7K2M9Q", g:"linear-gradient(135deg,#e8788a,#f6c3b4)" },
     { id:"p2", type:"restaurant", e:"🍲", t:"Old City Kitchen",    s:"Tomorrow · 19:30 · 4 guests", code:"TB-4M7XQ2", g:"linear-gradient(135deg,#ff9a3d,#ff5a6e)" },
     { id:"p3", type:"cinema",     e:"🏎️", t:"Caspian Run",         s:"Sun · 17:00 · 3 seats",       code:"BC-2HQ8WD", g:"linear-gradient(135deg,#ff7a59,#c0306a)" },
     { id:"p4", type:"restaurant", e:"🍣", t:"Nori House",          s:"Sat · 20:30 · 2 guests",      code:"TB-9ZK3LP", g:"linear-gradient(135deg,#16a37a,#3b82f6)" }
