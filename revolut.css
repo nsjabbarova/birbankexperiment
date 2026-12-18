@@ -87,3 +87,16 @@ button.offer{background:linear-gradient(135deg,#3a3158,#241f38)!important}
 .row.pot .btn,.pot .btn{background:var(--btn)!important;color:var(--btn-ink)!important}
 .btn{background:var(--btn)!important;color:var(--btn-ink)!important}
 .btn.ghost,.btn.sec{background:var(--track)!important;color:var(--ink)!important}
+
+/* no red anywhere */
+.bgt i.warn,.bgt i.over{background:#a78bfa!important}
+.cardc.frozen{outline-color:var(--btn)}
+.dot,.tile .dot{background:var(--btn)!important;color:var(--btn-ink)!important}
+.movie .poster{background:linear-gradient(160deg,#cdbdff,#7c5cdb)!important}
+.movie:nth-child(2n) .poster{background:linear-gradient(160deg,#d9ccff,#a78bfa)!important}
+.notif .app-ico,.app-ico{background:var(--btn)!important;color:var(--btn-ink)!important}
+.pill.locked,.sw input:disabled+span{background:var(--track)!important}
+.sw input:checked:disabled+span{background:#8f73ee!important}
+.movie:nth-child(even) .poster{background:linear-gradient(160deg,#d9ccff,#a78bfa)!important}
+.tk-top{background:linear-gradient(135deg,#a78bfa,#7c5cdb)!important}
+.confetti,canvas#conf{filter:hue-rotate(60deg)}

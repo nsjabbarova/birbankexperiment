@@ -178,16 +178,16 @@ h2.sec small{font-size:12.5px;color:var(--brand-ink);font-weight:700}
 .movie.on{border-color:var(--brand);background:var(--soft)}
 .poster{width:50px;height:66px;border-radius:12px;display:grid;place-items:center;font-size:26px;flex:none;box-shadow:0 8px 14px -6px rgba(0,0,0,.35)}
 .movie:nth-child(1) .poster{background:linear-gradient(160deg,#5aa9ff,#7a7bff)}
-.movie:nth-child(2) .poster{background:linear-gradient(160deg,#ff9a5a,#f0526a)}
+.movie:nth-child(2) .poster{background:linear-gradient(160deg,#cdbdff,#7c5cdb)}
 .movie:nth-child(3) .poster{background:linear-gradient(160deg,#8b7bff,#e05bd0)}
-.movie:nth-child(4) .poster{background:linear-gradient(160deg,#ffd36b,#ff8a65)}
+.movie:nth-child(4) .poster{background:linear-gradient(160deg,#d9ccff,#a78bfa)}
 .lbl{font-size:12px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin:12px 2px 7px}
 .stepper{display:flex;align-items:center;gap:12px}
 .stepper button{width:36px;height:36px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:19px;font-weight:800;cursor:pointer;color:var(--brand-ink)}
 .total{display:flex;justify-content:space-between;font-weight:800;font-size:19px;padding:12px 2px}
 /* ticket */
 .ticket{position:relative;background:var(--card-solid);border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
-.tk-top{padding:20px 18px 22px;color:#fff;background:linear-gradient(135deg,#ff5c7a,#8b7bff);position:relative}
+.tk-top{padding:20px 18px 22px;color:#fff;background:linear-gradient(135deg,#a78bfa,#7c5cdb);position:relative}
 .tk-top small{opacity:.9;font-weight:800;letter-spacing:.1em;font-size:11px}
 .tk-top b{display:block;font-size:24px;letter-spacing:-.02em;margin:4px 0 2px;line-height:1.1}
 .tk-top span{font-size:13.5px;font-weight:600;opacity:.95}
@@ -250,7 +250,7 @@ h2.sec small{font-size:12.5px;color:var(--brand-ink);font-weight:700}
 .offer small{max-width:62%}
 .tile .e{background:var(--soft)!important;box-shadow:none}
 .avatar{background:linear-gradient(135deg,var(--brand),var(--brand2))}
-.movie .poster{background:linear-gradient(160deg,#f6bcc7,#e8788a)!important}
+.movie .poster{background:linear-gradient(160deg,#cdbdff,#8f73ee)!important}
 .movie:nth-child(even) .poster{background:linear-gradient(160deg,#f8cdbd,#f2a58f)!important}
 .tk-top{background:linear-gradient(135deg,#ee8a9b,#f2a58f)!important}
 .btn.primary,.o.on,.days i.f{box-shadow:0 6px 14px -8px rgba(232,120,138,.8)}
@@ -432,7 +432,7 @@ function qr(code){
 var shownPts = 0, firstRender = true;
 var MICON = { m1:"card", m2:"transfer", m3:"receipt", m4:"bell" };
 var TILE_G = {
-  cinema:["#ff7a90","#f0526a"], rewards:["#ffc46b","#ff7a59"], missions:["#a08bff","#d06bff"], badges:["#ffe07a","#ffa63d"],
+  cinema:["#b9a6ff","#8f73ee"], rewards:["#cdbdff","#9a82ee"], missions:["#a08bff","#d06bff"], badges:["#d9ccff","#a78bfa"],
   checkin:["#5ad1a6","#2bb48a"], invite:["#6bb5ff","#7a7bff"], tickets:["#ff8ab5","#ff5f8f"], restaurant:["#ffb36b","#ff6a5b"], history:["#a9b6d6","#7384ad"]
 };
 function greeting(){ var h = new Date().getHours(); return h<5 ? "Good night" : h<12 ? "Good morning" : h<18 ? "Good afternoon" : "Good evening"; }
@@ -470,7 +470,7 @@ function renderPage(){
        '<button class="link" data-act="toast" data-v="Personal data screen: demo">My personal data and permissions '+IC("chev")+'</button></section>';
 
   h += '<div><h2 class="sec">For you today</h2><div class="rail">'+
-    offer("🎬","Friday cinema night","2 seats · 3% back in points","Book now","cinema","linear-gradient(135deg,#ff5c7a,#ff8a65)")+
+    offer("🎬","Friday cinema night","2 seats · 3% back in points","Book now","cinema","linear-gradient(135deg,#9a82ee,#7c5cdb)")+
     offer("🍽️","Dinner for two","Book a table · 2% back in points","Reserve","restaurant","linear-gradient(135deg,#2a6df4,#6bb5ff)")+
     offer("☕","Coffee on us","Redeem for 300 points","Get it","rewards","linear-gradient(135deg,#7b5cff,#c06bff)")+
     offer("🔥","Keep your streak","Day "+S.streak.count+" · +10 points","Check in","checkin","linear-gradient(135deg,#ffb347,#ff7a59)")+
@@ -502,7 +502,7 @@ function renderPage(){
   }).join("")+'<div class="row sub"><div class="g"><b style="font-size:15px">Round up card payments</b><small>Spare change goes to your first pot</small></div>'+tg("roundup","r",S.roundup)+'</div></div></div>';
 
   // Spending summary (Monzo / Revolut)
-  var SP = [["Food",31,"#e8283f"],["Transport",17,"#ff6b7d"],["Fun",16,"#ffa3ad"],["Shopping",24,"#8e8e93"],["Bills",12,"#5a5a5f"]];
+  var SP = [["Food",31,"#cdbdff"],["Transport",17,"#a78bfa"],["Fun",16,"#7c5cdb"],["Shopping",24,"#8e8e93"],["Bills",12,"#5a5a5f"]];
   h += '<div><h2 class="sec">This month</h2><div class="card" style="margin-top:12px"><div class="row"><div class="g"><b class="big">842 AZN</b><small>spent · 12% less than last month</small></div></div>'+
        '<div class="sbar">'+SP.map(function(x){ return '<i style="width:'+x[1]+'%;background:'+x[2]+'"></i>'; }).join("")+'</div>'+
        '<div class="sleg">'+SP.map(function(x){ return '<div><i style="background:'+x[2]+'"></i>'+x[0]+'<span>'+x[1]+'%</span></div>'; }).join("")+'</div></div></div>';
@@ -563,7 +563,7 @@ function confetti(){
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var c = document.getElementById("cf"), x = c.getContext("2d");
   c.width = innerWidth; c.height = innerHeight;
-  var cols = ["#e8788a","#f2a58f","#f6c3b4","#f4a3b1","#fbd9df","#ffffff"], ps = [], i;
+  var cols = ["#cdbdff","#a78bfa","#7c5cdb","#d9ccff","#eee8ff","#ffffff"], ps = [], i;
   for(i=0;i<110;i++) ps.push({ x:innerWidth/2, y:innerHeight*0.62, vx:(Math.random()-.5)*14, vy:-Math.random()*15-4,
     w:6+Math.random()*6, h:4+Math.random()*5, r:Math.random()*6, vr:(Math.random()-.5)*.4, c:cols[i%cols.length] });
   var t0 = performance.now();
@@ -602,7 +602,7 @@ var bfilter = "all";
 function isRest(t){ return t.type==="restaurant"; }
 function ticketView(t){
   var r = isRest(t);
-  return '<div class="ticket"><div class="tk-top" style="background:'+(r?'linear-gradient(135deg,#ff9a3d,#ff5a6e)':'linear-gradient(135deg,#ff5c7a,#8b7bff)')+'"><small>'+
+  return '<div class="ticket"><div class="tk-top" style="background:'+(r?'linear-gradient(135deg,#a78bfa,#7c5cdb)':'linear-gradient(135deg,#a78bfa,#7c5cdb)')+'"><small>'+
          (r?'TABLE RESERVATION · '+t.seats+' GUEST'+(t.seats>1?'S':''):'ADMIT '+t.seats+' · CINEMA PASS')+'</small><b>'+esc(t.movie)+'</b><span>'+esc(t.when)+' · paid '+esc(t.paid)+'</span></div><div class="perf"></div>'+
          '<div class="tk-bot">'+qr(t.code)+'<code>'+esc(t.code)+'</code><br><small class="muted">Demo code. Not a real ticket.</small></div></div>';
 }
