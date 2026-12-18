@@ -306,7 +306,7 @@ function rid(len){ var a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s=""; for(var i=0;i
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
 
 /* ---------- data ---------- */
-var PROFILE = { name:"Demo User", phone:"+994 50 000 00 00", cif:"0000000" };
+var PROFILE = { name:"Hi Nigar", initial:"N", phone:"+994 50 000 00 00", cif:"0000000" };
 var POINTS_PER_AZN = 10;
 var LV = [{n:"Silver",min:0,ico:"🥈"},{n:"Gold",min:1500,ico:"🥇"},{n:"Platinum",min:4000,ico:"💎"}];
 
@@ -464,7 +464,7 @@ function renderPage(){
 
 
   h += '<section class="card acc2"><div class="acc-top"><div><div class="idlbl">'+IC("bir")+'<span><b>bir ID</b> account</span></div><div class="nm">'+esc(PROFILE.name)+'</div></div>'+
-       '<div class="avatar2">'+esc(PROFILE.name.charAt(0))+'<i>✓</i></div></div>'+
+       '<div class="avatar2">'+esc(PROFILE.initial)+'<i>✓</i></div></div>'+
        '<div class="chips"><div class="chipb">'+esc(PROFILE.phone)+'</div>'+
        '<button class="chipb" data-act="copy" data-v="'+esc(PROFILE.cif)+'" aria-label="Copy CIF">CIF: '+esc(PROFILE.cif)+IC("copy")+'</button></div>'+
        '<button class="link" data-act="toast" data-v="Personal data screen: demo">My personal data and permissions '+IC("chev")+'</button></section>';
