@@ -56,3 +56,14 @@ h2.sec,.card>h2{font-size:22px!important;font-weight:700!important;color:var(--i
 .item+.item{border-top:1px solid var(--line)!important}
 /* floating nav stays dark, lighter active pill */
 .bnav{background:var(--glass)!important;border:0!important}
+
+/* light purple buttons */
+:root,[data-theme="dark"],[data-theme="light"]{--btn:#cdbdff;--btn-ink:#1d1236}
+.btn,.mact,.mact.claim,.fz.on,.chip.on,.chips button.on,.offer .btn,.offer button,.oc,[data-test]{background:var(--btn)!important;color:var(--btn-ink)!important;border:0!important}
+.btn .ic,.mact .ic{color:var(--btn-ink)!important}
+.btn.ghost,.btn.sec{background:var(--track)!important;color:var(--ink)!important}
+.hbtn,.btn.primary,.btn.block,.offer .go,.offer .cta,.offer button,.o.on,.days i.f,.slot.on,.seat.on{background:var(--btn)!important;color:var(--btn-ink)!important;border:0!important;box-shadow:none!important;background-image:none!important;border-radius:99px!important}
+.hbtn.ghost{background:var(--track)!important;color:var(--ink)!important}
+.btn.block{border-radius:99px!important}
+.ptpill .ic{color:var(--btn)}
+.offer span.cta{background:var(--btn)!important;color:var(--btn-ink)!important}
