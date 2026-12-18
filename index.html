@@ -108,6 +108,14 @@ var KEY = "notif-prototype-v1";
 var DEFAULTS = {
   push: true,
   hideAmounts: false,
+  budget: 1000, spent: 842, bud80: true, bud100: true,
+  weekly: { on:true, day:"Sun" },
+  merchants: [
+    { n:"Bravo Supermarket", ic:"bag",    muted:false },
+    { n:"City Taxi",         ic:"car",    muted:false },
+    { n:"Corner Coffee",     ic:"coffee", muted:false },
+    { n:"Streaming Plus",    ic:"play",   muted:true }
+  ],
   smsFallback: true,
   quiet: { on: true, from: "23:00", to: "07:00" },
   low: 50,
@@ -231,6 +239,24 @@ function render(){
   });
   h += '<div class="note">Turn off a card to stop its spending alerts, e.g. a shared or kids card. Declined and security alerts still arrive.</div></section>';
 
+  // Budget (Monzo / Revolut)
+  var pct = Math.min(100, Math.round(state.spent/state.budget*100));
+  h += '<section class="card"><h2>Monthly budget</h2><div class="row" style="padding-top:2px"><div class="ico">'+IC("chart")+'</div><div class="grow"><div class="t">'+state.spent+' of '+state.budget+' AZN spent</div>'+
+       '<div class="s">'+pct+'% used · resets on the 1st</div><div class="bgt"><i class="'+(pct>=100?'over':pct>=80?'warn':'')+'" style="width:'+pct+'%"></i></div></div></div>'+
+       '<div class="opt"><span>Monthly budget</span><div class="stepper"><button data-step="budget:-100" aria-label="Decrease">−</button><output>'+state.budget+' AZN</output><button data-step="budget:100" aria-label="Increase">+</button></div></div>'+
+       '<div class="opt"><span>Alert me at 80%</span>'+sw("bud80", state.bud80, false, "Alert at 80 percent")+'</div>'+
+       '<div class="opt"><span>Alert when I go over</span>'+sw("bud100", state.bud100, false, "Alert when over budget")+'</div></section>';
+
+  // Weekly summary (Monzo)
+  h += '<section class="card"><h2>Summaries</h2><div class="row" style="padding-top:2px"><div class="ico">'+IC("calendar")+'</div><div class="grow"><div class="t">Weekly spending summary</div><div class="s">Totals, top merchants and money saved</div>'+
+       (state.weekly.on ? '<div class="chips" style="margin-top:8px">'+["Mon","Sat","Sun"].map(function(d){ return '<button class="chip '+(state.weekly.day===d?'on':'')+'" data-day="'+d+'">'+d+'</button>'; }).join("")+'</div>' : '')+
+       '</div>'+sw("weekly", state.weekly.on, false, "Weekly summary")+'</div></section>';
+
+  // Merchants (mute per merchant)
+  h += '<section class="card"><h2>Merchants</h2>'+state.merchants.map(function(m,i){
+    return '<div class="row"><div class="ico">'+IC(m.ic)+'</div><div class="grow"><div class="t">'+esc(m.n)+'</div><div class="s">'+(m.muted?'Muted · no alerts for this merchant':'Notify me on payments')+'</div></div>'+sw("mer:"+i, !m.muted, false, "Notify for "+m.n)+'</div>';
+  }).join("")+'<div class="note">Muted merchants still appear in your history. Declined payments always notify you.</div></section>';
+
   // Quiet hours + privacy
   h += '<section class="card"><h2>Timing & privacy</h2>'+
     '<div class="row" style="padding-top:2px"><div class="ico'+'">'+IC("moon")+'</div><div class="grow"><div class="t">Quiet hours</div>'+
@@ -275,6 +301,10 @@ root.addEventListener("change", function(e){
   else if(id==="smsFallback"){ state.smsFallback = el.checked; save("Saved"); }
   else if(id==="quiet"){ state.quiet.on = el.checked; save(el.checked?"Quiet hours on":"Quiet hours off"); }
   else if(id==="hide"){ state.hideAmounts = el.checked; save("Saved"); }
+  else if(id==="bud80"){ state.bud80 = el.checked; save("Saved"); }
+  else if(id==="bud100"){ state.bud100 = el.checked; save("Saved"); }
+  else if(id==="weekly"){ state.weekly.on = el.checked; save(el.checked?"Weekly summary on":"Weekly summary off"); }
+  else if(p[0]==="mer"){ state.merchants[+p[1]].muted = !el.checked; save(el.checked?"Alerts on":"Merchant muted"); }
   else if(p[0]==="cat"){
     var c = state.cats[p[1]]; c.on = el.checked;
     if(el.checked && !c.ch.push && !c.ch.sms && !c.ch.email){ c.ch.push = true; }
@@ -288,11 +318,13 @@ root.addEventListener("change", function(e){
 });
 
 root.addEventListener("click", function(e){
-  var t = e.target.closest("[data-toggle-open],[data-ch],[data-step],[data-preview],[data-test],[data-reset]");
+  var t = e.target.closest("[data-toggle-open],[data-day],[data-ch],[data-step],[data-preview],[data-test],[data-reset]");
   if(!t) return;
   if(t.hasAttribute("data-toggle-open")){
     var k = t.getAttribute("data-toggle-open");
     openCat = openCat===k ? null : k; previewCat = k; render();
+  } else if(t.hasAttribute("data-day")){
+    state.weekly.day = t.getAttribute("data-day"); save("Summary on "+state.weekly.day); render();
   } else if(t.hasAttribute("data-ch")){
     var a = t.getAttribute("data-ch").split(":"), c = state.cats[a[0]];
     c.ch[a[1]] = !c.ch[a[1]];

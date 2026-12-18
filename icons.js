@@ -34,6 +34,11 @@ window.IC = (function () {
     refresh: '<path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/>',
     chev:    '<path d="M9 5l7 7-7 7"/>',
     back:    '<path d="M15 5l-7 7 7 7"/>',
+    bag:     '<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+    car:     '<path d="M4 16v-4l2-5h12l2 5v4M4 16h16M7 19v-3M17 19v-3"/><circle cx="8" cy="13" r=".8"/><circle cx="16" cy="13" r=".8"/>',
+    play:    '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',
+    snow:    '<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',
+    plane:   '<path d="M21 3L3 11l7 2 2 7z"/>',
     msg:     '<path d="M4 5h16v11H9l-5 4z"/>',
     plus:    '<path d="M12 5v14M5 12h14"/>'
   };

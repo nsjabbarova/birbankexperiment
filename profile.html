@@ -336,6 +336,16 @@ function defaults(){
   return {
     points:1240, xp:1240, theme:"dark",
     streak:{ count:3, last:dkey(addDays(-1)) },
+    cardsCtl:[
+      { id:"c1", name:"Visa Platinum",      last4:"4821", frozen:false, online:true },
+      { id:"c2", name:"Mastercard Virtual", last4:"0377", frozen:false, online:true }
+    ],
+    pots:[
+      { id:"trip",  ic:"plane",  t:"Istanbul trip", saved:320, goal:800 },
+      { id:"phone", ic:"phone",  t:"New phone",     saved:450, goal:1500 },
+      { id:"rain",  ic:"shield", t:"Rainy day",     saved:900, goal:1000 }
+    ],
+    roundup:true,
     claimedTotal:0, friends:0, invite:"BIR-"+rid(5),
     missions:defaultMissions(), vouchers:[],
     tickets:[
@@ -476,6 +486,26 @@ function renderPage(){
     tile("📅","Check-in","checkin", checkedToday()?0:1)+
     tile("👥","Invite","invite")+'</div></div>';
 
+  // Cards: instant freeze + online toggle (Revolut)
+  h += '<div><h2 class="sec">My cards</h2><div class="stack2" style="margin-top:12px">'+S.cardsCtl.map(function(c){
+    return '<div class="card cardc '+(c.frozen?'frozen':'')+'"><div class="row"><div class="cic">'+IC("card")+'</div><div class="g"><b>'+esc(c.name)+'</b><small>•••• '+esc(c.last4)+' · '+(c.frozen?'Frozen, payments declined':'Active')+'</small></div>'+
+      '<button class="fz '+(c.frozen?'on':'')+'" data-act="freeze" data-v="'+c.id+'">'+IC("snow")+(c.frozen?'Unfreeze':'Freeze')+'</button></div>'+
+      '<div class="row sub"><div class="g"><b style="font-size:15px">Online payments</b></div>'+tg("online",c.id,c.online&&!c.frozen,c.frozen)+'</div></div>';
+  }).join("")+'</div></div>';
+
+  // Pots with round-up (Monzo)
+  h += '<div><h2 class="sec">Pots</h2><div class="card" style="margin-top:12px">'+S.pots.map(function(pt){
+    var pc = Math.min(100,Math.round(pt.saved/pt.goal*100)), done = pt.saved>=pt.goal;
+    return '<div class="row pot"><div class="cic">'+IC(pt.ic)+'</div><div class="g"><b>'+esc(pt.t)+'</b><div class="mbar"><i style="width:'+pc+'%"></i></div><small>'+pt.saved+' / '+pt.goal+' AZN · '+pc+'%</small></div>'+
+           (done?'<span class="pill">Done</span>':'<button class="btn" data-act="pot" data-v="'+pt.id+'">+10</button>')+'</div>';
+  }).join("")+'<div class="row sub"><div class="g"><b style="font-size:15px">Round up card payments</b><small>Spare change goes to your first pot</small></div>'+tg("roundup","r",S.roundup)+'</div></div></div>';
+
+  // Spending summary (Monzo / Revolut)
+  var SP = [["Food",31,"#e8283f"],["Transport",17,"#ff6b7d"],["Fun",16,"#ffa3ad"],["Shopping",24,"#8e8e93"],["Bills",12,"#5a5a5f"]];
+  h += '<div><h2 class="sec">This month</h2><div class="card" style="margin-top:12px"><div class="row"><div class="g"><b class="big">842 AZN</b><small>spent · 12% less than last month</small></div></div>'+
+       '<div class="sbar">'+SP.map(function(x){ return '<i style="width:'+x[1]+'%;background:'+x[2]+'"></i>'; }).join("")+'</div>'+
+       '<div class="sleg">'+SP.map(function(x){ return '<div><i style="background:'+x[2]+'"></i>'+x[0]+'<span>'+x[1]+'%</span></div>'; }).join("")+'</div></div></div>';
+
   h += '<div><h2 class="sec">Orders</h2><div class="two" style="margin-top:12px">'+
        '<button class="box" data-act="toast" data-v="My trips: demo"><div class="e">'+IC("trips")+'</div><b>My trips</b><span>Air tickets and bookings</span></button>'+
        '<button class="box" data-act="toast" data-v="Documents delivery: demo"><div class="e">'+IC("docs")+'</div><b>Documents delivery</b><span>Order and collection of documents</span></button></div></div>';
@@ -522,6 +552,7 @@ function countUp(){
 }
 var EMO = {"🎬":"film","🍽️":"fork","☕":"coffee","🔥":"flame","🤝":"users","🖊️":"pen","⚖️":"gavel","🏛️":"bank","🧾":"history","📱":"phone","🔄":"refresh"};
 var TICN = { cinema:"film", restaurant:"fork", tickets:"ticket", rewards:"gift", missions:"target", badges:"trophy", checkin:"calendar", invite:"users", history:"history" };
+function tg(act,id,on,dis){ return '<button class="tg '+(on?'on':'')+'" role="switch" aria-checked="'+(on?'true':'false')+'" data-act="'+act+'" data-v="'+id+'" '+(dis?'disabled':'')+'><i></i></button>'; }
 function offer(e,t,s,cta,v,g){ return '<button class="offer" data-act="open" data-v="'+v+'"><span class="big">'+IC(EMO[e]||"gift")+'</span><small>'+esc(s)+'</small><b>'+esc(t)+'</b><span class="cta">'+cta+' →</span></button>'; }
 function tile(e,t,v,n){ return '<button class="tile" data-act="open" data-v="'+v+'"><span class="e">'+IC(TICN[v]||"gift")+'</span>'+t+(n?'<span class="dot">'+n+'</span>':'')+'</button>'; }
 function item(e,t,s,act,v){ return '<button class="item" data-act="'+act+'" data-v="'+esc(v)+'"><div class="e">'+IC(EMO[e]||"gift")+'</div><div class="g"><b>'+esc(t)+'</b><span class="s">'+esc(s)+'</span></div><span class="c">'+IC("chev")+'</span></button>'; }
@@ -686,6 +717,10 @@ function refresh(){ save(); checkBadges(); save(); renderPage(); renderSheet(); 
 function mission(id){ return S.missions.filter(function(m){return m.id===id;})[0]; }
 
 var ACTIONS = {
+  freeze:function(v){ S.cardsCtl.forEach(function(c){ if(c.id===v){ c.frozen = !c.frozen; toast(c.frozen ? "Card frozen. New payments are declined." : "Card unfrozen"); } }); refresh(); },
+  online:function(v){ S.cardsCtl.forEach(function(c){ if(c.id===v && !c.frozen){ c.online = !c.online; toast(c.online ? "Online payments on" : "Online payments off"); } }); refresh(); },
+  pot:function(v){ S.pots.forEach(function(x){ if(x.id===v && x.saved<x.goal){ x.saved = Math.min(x.goal, x.saved+10); toast(x.saved>=x.goal ? "Pot goal reached" : "+10 AZN to "+x.t); } }); refresh(); },
+  roundup:function(){ S.roundup = !S.roundup; toast(S.roundup ? "Round-up on" : "Round-up off"); refresh(); },
   open:function(v){ openSheet(v); },
   close:closeSheet,
   top:function(){ window.scrollTo({top:0,behavior:"smooth"}); },
