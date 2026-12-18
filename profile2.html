@@ -80,6 +80,9 @@ h2.sec small{font-size:12.5px;color:var(--brand);font-weight:700}
 .wallet:not(.open) .pass:nth-child(n+4){display:none}
 .wallet.open .pass{margin-bottom:10px}
 .wallet.open .pass.show .code{display:block}
+.wstack.empty{height:auto}
+.two-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.two-b .wbtn{margin:0;text-align:center;text-decoration:none;color:var(--ink);display:block}
 .wbtn{margin-top:10px;width:100%;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:11px;font-weight:700;cursor:pointer}
 /* panels */
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
@@ -203,22 +206,22 @@ nav.nav .on:before{content:"";position:absolute;top:-7px;width:26px;height:3px;b
 <script>
 (function(){
 "use strict";
-var KEY = "profile2-v1";
+var KEY = "profile2-v2";
 
 /* ---------- navigation config (edit to match the real app) ---------- */
 var ICONS = {
   home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   pay:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/>',
-  transfer:'<path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/>',
-  offers:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M8 8a2.5 2.5 0 1 1 4-2 2.5 2.5 0 1 1 4 2"/>',
-  profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'
+  history:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  bir:'<path d="M12 2l7 7-7 13L5 9z"/><path d="M5 9h14M9.5 9L12 2l2.5 7"/>',
+  market:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'
 };
 var NAV = [
-  { id:"home",     label:"Home",      icon:"home" },
-  { id:"payments", label:"Payments",  icon:"pay" },
-  { id:"transfer", label:"Transfers", icon:"transfer" },
-  { id:"offers",   label:"Offers",    icon:"offers" },
-  { id:"profile",  label:"Profile",   icon:"profile", active:true }
+  { label:"Main",      icon:"home" },
+  { label:"Payments",  icon:"pay" },
+  { label:"History",   icon:"history" },
+  { label:"bir",       icon:"bir", active:true },
+  { label:"Birmarket", icon:"market" }
 ];
 
 /* ---------- helpers ---------- */
@@ -273,12 +276,13 @@ var SPEND = {
 var WHEEL = [5,20,10,50,10,100];   // points per 60deg segment
 
 function defaults(){ return {
-  points:1240, xp:1240, seen:[], period:"month", filter:"all", roundup:true, spin:"",
+  points:1240, xp:1240, seen:[], period:"month", filter:"all", wfilter:"all", roundup:true, spin:"",
   interests:["movies","food"], activated:[],
   passes:[
-    { id:"p1", e:"🎬", t:"The Last Lighthouse", s:"Today · 20:00 · 2 seats", code:"BC-7K2M9Q", g:"linear-gradient(135deg,#ff4d6a,#8b7bff)" },
-    { id:"p2", e:"☕", t:"Free coffee",         s:"Partner cafés · 12 days left", code:"RW-4TT8XA", g:"linear-gradient(135deg,#a0643a,#ff8a5b)" },
-    { id:"p3", e:"🚕", t:"5 AZN taxi credit",   s:"Valid for 30 days", code:"RW-9HF3DC", g:"linear-gradient(135deg,#16a37a,#3b82f6)" }
+    { id:"p1", type:"cinema",     e:"🎬", t:"The Last Lighthouse", s:"Today · 20:00 · 2 seats",    code:"BC-7K2M9Q", g:"linear-gradient(135deg,#ff4d6a,#8b7bff)" },
+    { id:"p2", type:"restaurant", e:"🍲", t:"Old City Kitchen",    s:"Tomorrow · 19:30 · 4 guests", code:"TB-4M7XQ2", g:"linear-gradient(135deg,#ff9a3d,#ff5a6e)" },
+    { id:"p3", type:"cinema",     e:"🏎️", t:"Caspian Run",         s:"Sun · 17:00 · 3 seats",       code:"BC-2HQ8WD", g:"linear-gradient(135deg,#ff7a59,#c0306a)" },
+    { id:"p4", type:"restaurant", e:"🍣", t:"Nori House",          s:"Sat · 20:30 · 2 guests",      code:"TB-9ZK3LP", g:"linear-gradient(135deg,#16a37a,#3b82f6)" }
   ],
   jars:[
     { id:"trip",  e:"✈️", t:"Istanbul trip", saved:320, goal:800 },
@@ -313,12 +317,17 @@ function render(){
        '<div class="xp"><i style="width:'+L.pct+'%"></i></div>'+
        '<div class="mc-sub" style="margin-top:6px">'+(L.next?(L.next.min-S.xp)+' pts to '+L.next.n:'Top tier')+'</div></section></div>';
 
-  // wallet
-  h += '<section class="wallet '+(walletOpen?'open':'')+'"><h2 class="sec">Wallet passes <small>'+S.passes.length+' active</small></h2><div class="wstack">'+
-    S.passes.map(function(p){
+  // booked tickets
+  var wp = S.passes.filter(function(p){ return S.wfilter==="all" || p.type===S.wfilter; });
+  h += '<section class="wallet '+(walletOpen?'open':'')+'"><h2 class="sec">Booked tickets <small>'+S.passes.length+' upcoming</small></h2>'+
+    '<div class="chips" style="margin-bottom:12px">'+[["all","All"],["cinema","🎬 Cinema"],["restaurant","🍽️ Restaurants"]].map(function(f){
+      return '<button class="chip '+(S.wfilter===f[0]?'on':'')+'" data-act="wfilter" data-v="'+f[0]+'">'+f[1]+'</button>'; }).join("")+'</div>'+
+    '<div class="wstack '+(wp.length?'':'empty')+'">'+(wp.length ? wp.map(function(p){
       return '<div class="pass '+(shownPass===p.id?'show':'')+'" style="background:'+p.g+'" data-act="pass" data-v="'+p.id+'"><div class="ph"><div><b>'+esc(p.t)+'</b><small>'+esc(p.s)+'</small></div><span class="pe">'+p.e+'</span></div>'+
              '<div class="code">'+qr(p.code)+'<code>'+esc(p.code)+'</code></div></div>';
-    }).join("")+'</div><button class="wbtn" data-act="wallet">'+(walletOpen?'Collapse':'Show all passes')+'</button></section>';
+    }).join("") : '<p class="muted">Nothing booked here yet.</p>')+'</div>'+
+    (wp.length>1 ? '<button class="wbtn" data-act="wallet">'+(walletOpen?'Collapse':'Show all tickets')+'</button>' : '')+
+    '<div class="two-b"><a class="wbtn" href="profile.html#cinema">🎬 Book cinema</a><a class="wbtn" href="profile.html#restaurant">🍽️ Book a table</a></div></section>';
 
   // spin
   var spun = S.spin === today();
@@ -424,6 +433,7 @@ var A = {
   story:function(v){ openStory(+v); },
   sclose:sclose, snext:snext, sprev:sprev,
   sgo:function(v){ sclose(); setTimeout(function(){ jumpTo(v); }, 60); },
+  wfilter:function(v){ S.wfilter = v; shownPass = null; save(); render(); },
   wallet:function(){ walletOpen = !walletOpen; if(!walletOpen) shownPass = null; render(); },
   pass:function(v){ if(!walletOpen){ walletOpen = true; render(); return; } shownPass = shownPass===v ? null : v; render(); },
   period:function(v){ S.period = v; save(); render(); },
