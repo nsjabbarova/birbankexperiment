@@ -74,6 +74,31 @@ h2.sec small{font-size:12.5px;color:var(--brand-ink);font-weight:700}
 .hbtn{flex:1;border:0;border-radius:14px;padding:12px;font-weight:800;font-size:14px;cursor:pointer;background:#fff;color:var(--brand-ink);transition:transform .15s}
 .hbtn:active{transform:scale(.96)}
 .hbtn.ghost{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.mh-top{display:flex;justify-content:space-between;align-items:center}
+.ptpill{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.2);color:#fff;border-radius:99px;padding:6px 12px;font-weight:800;font-size:13px;cursor:pointer;backdrop-filter:blur(6px);font-variant-numeric:tabular-nums}
+.ptpill:active{transform:scale(.95)}
+.mh-main{display:flex;align-items:center;gap:14px;margin:14px 0 12px}
+.ring.big{width:84px;height:84px}
+.ring.big b{font-size:19px;letter-spacing:-.02em}
+.mh-t{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.mh-s{font-size:13px;font-weight:600;opacity:.95;margin-top:3px}
+.streak{display:inline-block;margin-top:8px;background:rgba(0,0,0,.18);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800}
+.mlist{display:grid;gap:8px}
+.mrow{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:9px 10px;backdrop-filter:blur(6px)}
+.mrow.done{opacity:.7}
+.mrow .me{width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.9);display:grid;place-items:center;font-size:18px;flex:none}
+.mrow .mg{flex:1;min-width:0}
+.mrow .mg b{display:block;font-size:13.5px;line-height:1.2}
+.mrow .mg small{font-size:11.5px;opacity:.92;font-weight:600}
+.mrow .mb{height:5px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden;margin:5px 0 2px}
+.mrow .mb i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .5s}
+.mact{border:0;border-radius:11px;padding:8px 12px;font-weight:800;font-size:12.5px;cursor:pointer;background:#fff;color:var(--brand-ink);text-decoration:none;white-space:nowrap;flex:none}
+.mact:active{transform:scale(.94)}
+.mact.claim{background:#ffe07a;color:#5a3600;animation:pulse 1.6s infinite}
+.mact.ok{background:transparent;color:#fff;font-size:16px;padding:6px 8px;cursor:default}
+.mh-foot{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:12px;font-weight:700}
+.mh-foot .lb{flex:1;height:5px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}
+.mh-foot .lb i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .6s}
 /* rail */
 .rail{scroll-padding-left:14px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -14px;padding:4px 14px 10px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
@@ -345,6 +370,7 @@ function qr(code){
 
 /* ---------- page ---------- */
 var shownPts = 0, firstRender = true;
+var MICON = { m1:"💳", m2:"💸", m3:"🧾", m4:"🔔" };
 var TILE_G = {
   cinema:["#ff7a90","#f0526a"], rewards:["#ffc46b","#ff7a59"], missions:["#a08bff","#d06bff"], badges:["#ffe07a","#ffa63d"],
   checkin:["#5ad1a6","#2bb48a"], invite:["#6bb5ff","#7a7bff"], tickets:["#ff8ab5","#ff5f8f"], restaurant:["#ffb36b","#ff6a5b"], history:["#a9b6d6","#7384ad"]
@@ -353,19 +379,29 @@ function greeting(){ var h = new Date().getHours(); return h<5 ? "Good night" : 
 
 function renderPage(){
   var L = level(), nm = claimable();
-  var top = S.missions.filter(function(m){ return !m.done; })[0];
   var C = 2*Math.PI*27, dash = (L.pct/100*C).toFixed(1);
   var h = "";
 
   document.getElementById("greet").innerHTML = '<small>'+greeting()+' 👋</small><h1>'+esc(PROFILE.name.split(" ")[0])+', <em>let\'s play</em></h1>';
 
+  var total = S.missions.length, doneN = S.missions.filter(function(m){ return m.p>=m.g; }).length;
+  var left = S.missions.filter(function(m){ return !m.done; }).reduce(function(a,m){ return a+m.r; },0);
+  var mpct = total ? doneN/total*C : 0;
   h += '<section class="hero"><i class="orb o1"></i><i class="orb o2"></i>'+
-       '<div class="hero-top"><div><span class="lvchip">'+L.cur.ico+' '+L.cur.n+' member</span>'+
-       '<div class="pts" id="pts" data-v="'+S.points+'">'+shownPts.toLocaleString("en-US")+'</div>'+
-       '<div class="ptsl">points · worth '+(S.points/POINTS_PER_AZN).toFixed(0)+' AZN</div></div>'+
-       '<div class="ring"><svg viewBox="0 0 64 64"><circle class="rb" cx="32" cy="32" r="27"/><circle class="rf" cx="32" cy="32" r="27" stroke-dasharray="'+dash+' '+C.toFixed(1)+'"/></svg><b>'+L.pct+'%</b></div></div>'+
-       '<div class="sub">'+(L.next ? (L.next.min-S.xp)+' points to '+L.next.ico+' '+L.next.n : 'Top level reached 🎉')+'</div>'+
-       '<div class="btns"><button class="hbtn" data-act="open" data-v="rewards">Redeem</button><button class="hbtn ghost" data-act="open" data-v="missions">Earn more</button></div></section>';
+       '<div class="mh-top"><span class="lvchip">'+L.cur.ico+' '+L.cur.n+'</span>'+
+       '<button class="ptpill" data-act="open" data-v="rewards" aria-label="Open rewards">⭐ <span id="pts" data-v="'+S.points+'">'+shownPts.toLocaleString("en-US")+'</span> pts ›</button></div>'+
+       '<div class="mh-main"><div class="ring big"><svg viewBox="0 0 64 64"><circle class="rb" cx="32" cy="32" r="27"/><circle class="rf" cx="32" cy="32" r="27" stroke-dasharray="'+mpct.toFixed(1)+' '+C.toFixed(1)+'"/></svg><b>'+doneN+'/'+total+'</b></div>'+
+       '<div><div class="mh-t">Today\'s missions</div><div class="mh-s">'+(left?'Earn up to +'+left+' points':'All rewards claimed 🎉')+'</div><span class="streak">🔥 '+S.streak.count+'-day streak</span></div></div>'+
+       '<div class="mlist">'+S.missions.map(function(m){
+         var pc = Math.min(100,Math.round(m.p/m.g*100)), ready = m.p>=m.g;
+         var btn = m.done ? '<span class="mact ok" aria-label="Claimed">✓</span>' :
+                   ready ? '<button class="mact claim" data-act="claim" data-v="'+m.id+'">Claim +'+m.r+'</button>' :
+                   (m.link ? '<a class="mact" href="'+m.link+'" data-act="visit" data-v="'+m.id+'">Open</a>' : '<button class="mact" data-act="do" data-v="'+m.id+'">Go</button>');
+         return '<div class="mrow '+(m.done?'done':'')+'"><div class="me">'+(MICON[m.id]||"🎯")+'</div><div class="mg"><b>'+esc(m.t)+'</b><div class="mb"><i style="width:'+pc+'%"></i></div><small>'+m.p+'/'+m.g+' · +'+m.r+' pts</small></div>'+btn+'</div>';
+       }).join("")+'</div>'+
+       '<div class="mh-foot"><span>'+L.cur.ico+'</span><div class="lb"><i style="width:'+L.pct+'%"></i></div><span>'+(L.next ? (L.next.min-S.xp)+' pts to '+L.next.n : 'Top level')+'</span></div>'+
+       '<div class="btns"><button class="hbtn" data-act="open" data-v="missions">All missions</button><button class="hbtn ghost" data-act="open" data-v="rewards">Redeem points</button></div></section>';
+
 
   h += '<section class="card"><div class="acc"><div class="avatar"><b>'+esc(PROFILE.name.charAt(0))+'</b><i>✓</i></div>'+
        '<div class="who"><small>◇ ID account · verified</small><b>'+esc(PROFILE.name)+'</b></div></div>'+
@@ -390,13 +426,6 @@ function renderPage(){
     tile("🏆","Awards","badges")+
     tile("📅","Check-in","checkin", checkedToday()?0:1)+
     tile("👥","Invite","invite")+'</div></div>';
-
-  if(top){
-    var pct = Math.min(100, Math.round(top.p/top.g*100));
-    h += '<section class="card"><div class="row"><div class="g"><span class="pill">🎯 Mission · +'+top.r+' pts</span><b style="display:block;margin-top:8px;font-size:16px">'+esc(top.t)+'</b>'+
-         '<div class="mbar"><i style="width:'+pct+'%"></i></div><small class="muted">'+top.p+' of '+top.g+' done</small></div>'+
-         '<button class="btn primary" data-act="'+(top.p>=top.g?'claim':'do')+'" data-v="'+top.id+'">'+(top.p>=top.g?'Claim':'Go')+'</button></div></section>';
-  }
 
   h += '<div><h2 class="sec">Orders</h2><div class="two" style="margin-top:12px">'+
        '<button class="box" data-act="toast" data-v="My trips: demo"><div class="e">🧳</div><b>My trips</b><span>Air tickets and bookings</span></button>'+
