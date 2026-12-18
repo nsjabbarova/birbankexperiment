@@ -215,12 +215,12 @@ nav.nav .on:before{box-shadow:0 4px 10px rgba(232,120,138,.6)}
   <header>
     <a class="round" href="profile.html" aria-label="Classic profile">‹</a>
     <h1>Profile</h1>
-    <a class="round" href="index.html" aria-label="Notification settings">🔔<i></i></a>
+    <a class="round" href="notifications.html" aria-label="Notification settings">🔔<i></i></a>
   </header>
   <main id="page"></main>
 </div>
 
-<nav class="nav" id="nav" aria-label="Main"></nav>
+
 <div class="story" id="story" role="dialog" aria-modal="true" aria-label="Story"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -392,7 +392,7 @@ function render(){
   // menu
   h += '<section><h2 class="sec">More</h2><div class="list">'+
     '<a class="item" href="profile.html"><div class="e">🎮</div><div class="g"><b>Rewards &amp; missions</b><span class="s">Cinema, missions, achievements</span></div><span class="c">›</span></a>'+
-    '<a class="item" href="index.html"><div class="e">🔔</div><div class="g"><b>Notifications</b><span class="s">Push, SMS, quiet hours</span></div><span class="c">›</span></a>'+
+    '<a class="item" href="notifications.html"><div class="e">🔔</div><div class="g"><b>Notifications</b><span class="s">Push, SMS, quiet hours</span></div><span class="c">›</span></a>'+
     '<button class="item" data-act="toast" data-v="Personal data: demo"><div class="e">🪪</div><div class="g"><b>Personal data and permissions</b><span class="s">bir ID, consents</span></div><span class="c">›</span></button>'+
     '<button class="item" data-act="toast" data-v="Open Banking: demo"><div class="e">🏛️</div><div class="g"><b>Open Banking</b><span class="s">Cards and accounts from other banks</span></div><span class="c">›</span></button>'+
     '<button class="item" data-act="reset"><div class="e">🔄</div><div class="g"><b>Reset demo data</b><span class="s">Start over</span></div><span class="c">›</span></button></div></section>'+
@@ -511,8 +511,9 @@ document.addEventListener("pointermove", function(e){
 });
 document.addEventListener("pointerout", function(e){ var c = e.target.closest && e.target.closest("#mcard"); if(c && !c.contains(e.relatedTarget)) c.style.transform = ""; });
 
-renderNav(); render();
+render();
 })();
 </script>
+<script src="nav.js" data-tab="more"></script>
 </body>
 </html>

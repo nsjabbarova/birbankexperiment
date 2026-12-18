@@ -259,14 +259,14 @@ h2.sec small{font-size:12.5px;color:var(--brand-ink);font-weight:700}
 <body>
 <div class="app">
   <header>
-    <a class="round" href="index.html" aria-label="Notification settings">‹</a>
+    <a class="round" href="notifications.html" aria-label="Notification settings">‹</a>
     <span class="sp"></span>
     <button class="round" data-act="theme" aria-label="Switch light and dark theme" id="themeBtn">🌙</button>
   </header>
   <div class="greet" id="greet"></div>
   <main id="page"></main>
 </div>
-<nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+
 <canvas id="cf" aria-hidden="true"></canvas>
 
 <div class="overlay" id="ov" aria-hidden="true"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
@@ -326,7 +326,7 @@ function defaultMissions(){ return [
   { id:"m1", t:"Pay with your card 3 times", g:3, p:2, r:50,  done:false },
   { id:"m2", t:"Send a transfer to a friend", g:1, p:1, r:30,  done:false },
   { id:"m3", t:"Pay a bill or top up your phone", g:1, p:0, r:40, done:false },
-  { id:"m4", t:"Review your notification settings", g:1, p:0, r:25, done:false, link:"index.html" }
+  { id:"m4", t:"Review your notification settings", g:1, p:0, r:25, done:false, link:"notifications.html" }
 ]; }
 
 function defaults(){
@@ -345,6 +345,7 @@ function defaults(){
 }
 
 var S = load();
+try{ var _th = localStorage.getItem("birtheme"); if(_th) S.theme = _th; }catch(e){}
 function load(){
   try{ var raw = localStorage.getItem(KEY); if(raw){ return Object.assign(defaults(), JSON.parse(raw)); } }catch(e){}
   return defaults();
@@ -484,7 +485,7 @@ function renderPage(){
        item("🏛️","Open Banking","Added cards and accounts from other banks","toast","Open Banking: demo")+'</div></div>';
 
   h += '<div><h2 class="sec">Account and settings</h2><div class="list" style="margin-top:12px">'+
-       '<a class="item" href="index.html"><div class="e">🔔</div><div class="g"><b>Notifications</b><span class="s">Push, SMS, quiet hours</span></div><span class="c">›</span></a>'+
+       '<a class="item" href="notifications.html"><div class="e">🔔</div><div class="g"><b>Notifications</b><span class="s">Push, SMS, quiet hours</span></div><span class="c">›</span></a>'+
        item("🧾","Points history","Earned and spent points","open","history")+
        item("📱","Application settings","Language, security, biometrics","toast","Application settings: demo")+
        item("🔄","Reset demo data","Start over with default points and missions","reset","")+'</div></div>';
@@ -683,7 +684,7 @@ var ACTIONS = {
   open:function(v){ openSheet(v); },
   close:closeSheet,
   top:function(){ window.scrollTo({top:0,behavior:"smooth"}); },
-  theme:function(){ S.theme = S.theme==="dark" ? "light" : "dark"; applyTheme(); refresh(); },
+  theme:function(){ S.theme = S.theme==="dark" ? "light" : "dark"; try{ localStorage.setItem("birtheme", S.theme); }catch(e){} applyTheme(); refresh(); },
   toast:function(v){ toast(v); },
   copy:function(v){
     function ok(){ toast("Copied: "+v); }
@@ -768,17 +769,11 @@ function applyTheme(){
   var m = document.querySelector('meta[name="theme-color"]'); if(m) m.content = S.theme==="dark" ? "#1b1b1c" : "#fde8ec";
 }
 
-function renderTabbar(){
-  document.getElementById("tabbar").innerHTML = NAV.map(function(n){
-    var svg = '<svg viewBox="0 0 24 24" aria-hidden="true">'+NAVICONS[n.icon]+'</svg>';
-    return n.active ? '<button class="on" data-act="top" aria-current="page">'+svg+n.label+'</button>'
-                    : '<button data-act="toast" data-v="'+n.label+': demo screen">'+svg+n.label+'</button>';
-  }).join("");
-}
-applyTheme(); renderTabbar(); checkBadges(); save(); renderPage();
+applyTheme(); checkBadges(); save(); renderPage();
 var hash = location.hash.replace("#","");
 if(hash && ["cinema","restaurant","tickets","rewards","missions","badges","checkin","invite","history"].indexOf(hash) >= 0) openSheet(hash);
 })();
 </script>
+<script src="nav.js" data-tab="more"></script>
 </body>
 </html>

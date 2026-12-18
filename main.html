@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fde8ec">
+<title>Main · prototype</title>
+<style>
+:root{
+  --bg:#fffafb; --card:rgba(255,255,255,.88); --card-solid:#fff; --ink:#3a1f28; --muted:#9a7e88; --line:rgba(232,120,138,.16);
+  --brand:#e8788a; --brand2:#f2a58f; --brand-ink:#b8485f; --soft:#fdeef1; --radius:22px;
+  --shadow:0 1px 1px rgba(150,60,80,.04),0 8px 24px rgba(200,100,120,.10); --page:#f5e8eb; --glass:rgba(255,255,255,.78);
+  --hero-a:#fde8ec; --hero-b:#fad3db;
+}
+[data-theme="dark"]{
+  --bg:#161013; --card:rgba(40,29,34,.86); --card-solid:#241a1f; --ink:#f6edf0; --muted:#b39ca6; --line:rgba(255,255,255,.09);
+  --brand-ink:#f0a0ae; --soft:rgba(232,120,138,.14); --shadow:0 10px 30px rgba(0,0,0,.4); --page:#0b0709; --glass:rgba(36,26,32,.78);
+  --hero-a:#3a2530; --hero-b:#4a2d39;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:ui-rounded,"SF Pro Display",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--page);color:var(--ink);line-height:1.35;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:130px;overflow:hidden;position:relative}
+.top{background:linear-gradient(170deg,var(--hero-a),var(--hero-b));border-radius:0 0 36px 36px;padding:16px 16px 22px;position:relative}
+.top:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.4);right:-70px;top:-90px}
+[data-theme="dark"] .top:before{background:rgba(255,255,255,.04)}
+.bar{display:flex;align-items:center;gap:8px;position:relative}
+.bar .sp{flex:1}
+.rb{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--glass);display:grid;place-items:center;cursor:pointer;font-size:17px;position:relative}
+.rb.av{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:800;border:2px solid rgba(255,255,255,.8)}
+.rb i{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--brand);border:2px solid #fff}
+.chat{height:42px;border-radius:99px;border:1px solid var(--line);background:var(--glass);padding:0 14px;font-weight:700;display:flex;align-items:center;gap:8px;cursor:pointer}
+.bal{text-align:center;margin:26px 0 14px;position:relative}
+.bal b{font-size:44px;letter-spacing:-.03em;font-weight:800;display:inline-flex;align-items:center;gap:10px}
+.cardchip{font-size:11px;font-weight:800;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:9px;padding:6px 8px;letter-spacing:.04em}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;position:relative}
+.pillb{border:1px solid var(--line);background:var(--glass);border-radius:99px;padding:8px 11px;font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center;cursor:pointer;transition:transform .15s}
+.pillb:active{transform:scale(.95)}
+.pillb .sep{width:1px;height:16px;background:var(--line)}
+.pillb em{font-style:normal;background:var(--brand);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;font-weight:800}
+.allacc{text-align:center;margin-top:18px;font-weight:700;color:var(--muted);position:relative;font-size:15px}
+main{padding:18px 14px 0;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.act{border:1px solid var(--line);background:var(--card);border-radius:24px;padding:18px 6px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:700;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s}
+.act:active{transform:scale(.95)}
+.act span{width:46px;height:46px;border-radius:16px;background:var(--soft);display:grid;place-items:center;font-size:22px}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:26px;padding:18px;background:linear-gradient(135deg,#fde4e9,#f9ccd5);border:1px solid var(--line);cursor:pointer;text-align:left;box-shadow:var(--shadow);width:100%}
+[data-theme="dark"] .banner{background:linear-gradient(135deg,#3d2630,#4d2f3b)}
+.banner b{display:block;font-size:21px;letter-spacing:-.02em;line-height:1.15}
+.banner small{color:var(--muted);font-size:14px;font-weight:600}
+.banner .be{font-size:64px;filter:drop-shadow(0 10px 10px rgba(150,60,80,.25));transform:rotate(8deg)}
+.circ{display:flex;gap:14px;overflow-x:auto;margin:0 -14px;padding:0 14px 4px;scrollbar-width:none}
+.circ::-webkit-scrollbar{display:none}
+.ci{flex:none;width:78px;text-align:center;border:0;background:none;font-weight:700;font-size:12.5px;cursor:pointer;color:var(--ink)}
+.ci span{display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:var(--soft);font-size:30px;margin:0 auto 6px;border:1px solid var(--line)}
+.ci:active span{transform:scale(.93)}
+h2.sec{margin:0 2px 12px;font-size:21px;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline}
+h2.sec a{font-size:13px;color:var(--brand-ink);font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fcard{border:1px solid var(--line);border-radius:26px;height:200px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;cursor:pointer;box-shadow:var(--shadow);position:relative;transition:transform .15s}
+.fcard:active{transform:scale(.97)}
+.fcard.a{background:linear-gradient(170deg,#fde4e9,#f9ccd5)}
+.fcard.b{background:linear-gradient(170deg,#fdeadf,#f8d3c4)}
+[data-theme="dark"] .fcard.a{background:linear-gradient(170deg,#3d2630,#4d2f3b)}
+[data-theme="dark"] .fcard.b{background:linear-gradient(170deg,#40292b,#503330)}
+.fcard .fe{font-size:62px;align-self:center;margin-top:10px;filter:drop-shadow(0 10px 10px rgba(150,60,80,.22))}
+.fcard b{font-size:16px;line-height:1.2}
+.fcard small{display:block;color:var(--muted);font-weight:600;font-size:12.5px;margin-top:2px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.item{display:flex;align-items:center;gap:12px;padding:13px 14px;width:100%;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink)}
+.item+.item{border-top:1px solid var(--line)}
+.item .e{width:40px;height:40px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:19px;flex:none}
+.item .g{flex:1;min-width:0}.item b{display:block;font-size:15.5px}.item .s{font-size:12.5px;color:var(--muted)}.item .c{color:var(--muted);font-size:20px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,30px);background:#2b1a20;color:#fff;padding:10px 18px;border-radius:99px;font-size:13.5px;font-weight:600;opacity:0;transition:.25s;z-index:70;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.foot{text-align:center;font-size:12px;color:var(--muted)}
+@media (min-width:431px){.app{box-shadow:0 0 50px rgba(0,0,0,.15)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="top">
+    <div class="bar">
+      <a class="rb av" href="profile.html" id="av" aria-label="Profile">D</a>
+      <button class="rb" id="eye" aria-label="Hide balance" aria-pressed="false">👁️</button>
+      <span class="sp"></span>
+      <button class="rb" data-t="Search: demo screen" aria-label="Search">🔍</button>
+      <a class="rb" href="notifications.html" aria-label="Notifications">🔔<i></i></a>
+      <button class="chat" data-t="Chat: demo screen">Chat 💬</button>
+    </div>
+    <div class="bal"><b><span class="cardchip">4374</span><span id="bal" data-v="2314.80">2,314.80 ₼</span></b></div>
+    <div class="pills" id="pills"></div>
+    <div class="allacc">All accounts ⌄ <span style="font-size:12px">+3</span></div>
+  </section>
+
+  <main>
+    <div class="acts">
+      <button class="act" data-t="Transfer: demo screen"><span>🔁</span>Transfer</button>
+      <button class="act" data-t="Pay by QR: demo screen"><span>📷</span>Pay by QR</button>
+      <button class="act" data-t="Pay: demo screen"><span>👛</span>Pay</button>
+    </div>
+
+    <a class="banner" href="bir.html#checkin"><div><b>Discover a new gift every day!</b><small>Magic Calendar · daily check-in</small></div><span class="be">🎁</span></a>
+
+    <div class="circ">
+      <button class="ci" data-t="Order product: demo screen"><span>＋</span>Order product</button>
+      <button class="ci" data-t="Borrow money: demo screen"><span>💸</span>Borrow money</button>
+      <button class="ci" data-t="Order card: demo screen"><span>💳</span>Order card</button>
+      <button class="ci" data-t="Save money: demo screen"><span>🐷</span>Save money</button>
+      <button class="ci" data-t="Air tickets: demo screen"><span>✈️</span>Air tickets</button>
+    </div>
+
+    <div id="soon"></div>
+
+    <div>
+      <h2 class="sec">Bir features for you <a href="bir.html">Open Bir ›</a></h2>
+      <div class="two">
+        <a class="fcard a" href="bir.html#cinema"><span class="fe">🍿</span><div><b>Cinema tickets</b><small>2 seats · 3% back in points</small></div></a>
+        <a class="fcard b" href="bir.html#restaurant"><span class="fe">🍽️</span><div><b>Restaurant tables</b><small>Reserve in a minute</small></div></a>
+        <a class="fcard b" href="bir.html#missions"><span class="fe">🎯</span><div><b>Daily missions</b><small>Earn points for payments</small></div></a>
+        <a class="fcard a" href="bir.html#spin"><span class="fe">🎡</span><div><b>Daily spin</b><small>Win up to 100 points</small></div></a>
+      </div>
+    </div>
+    <div class="foot">Prototype · demo data, saved on this device only</div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+var S = null;
+try{ S = JSON.parse(localStorage.getItem("profile-proto-v2")); }catch(e){}
+var points = S && typeof S.points === "number" ? S.points : 1240;
+var ready = S && S.missions ? S.missions.filter(function(m){ return m.p>=m.g && !m.done; }).length : 1;
+var tickets = S && S.tickets ? S.tickets : [
+  { code:"TB-4M7XQ2", type:"restaurant", movie:"Old City Kitchen", when:"Tomorrow, 19:30", seats:4 },
+  { code:"BC-7K2M9Q", type:"cinema", movie:"The Last Lighthouse", when:"Today, 20:00", seats:2 }
+];
+try{ var th = localStorage.getItem("birtheme"); if(th) document.documentElement.setAttribute("data-theme", th); }catch(e){}
+
+$("pills").innerHTML =
+  '<a class="pillb" href="bir.html#rewards">⭐ '+points.toLocaleString("en-US")+'<span class="sep"></span>Missions'+(ready?' <em>'+ready+'</em>':'')+'</a>'+
+  '<button class="pillb" data-t="Cashback: demo screen">💸 12.40</button>'+
+  '<button class="pillb" data-t="Miles: demo screen">✈️ 15.60</button>';
+
+if(tickets.length){
+  $("soon").innerHTML = '<h2 class="sec">Upcoming <a href="bir.html#tickets">All tickets ›</a></h2><div class="list">'+
+    tickets.slice(0,2).map(function(t){
+      var r = t.type==="restaurant";
+      return '<a class="item" href="bir.html#tickets"><div class="e">'+(r?'🍽️':'🎬')+'</div><div class="g"><b>'+esc(t.movie)+'</b><span class="s">'+esc(t.when)+' · '+t.seats+(r?' guests':' seats')+'</span></div><span class="c">›</span></a>';
+    }).join("")+'</div>';
+}
+
+var hidden = false;
+$("eye").addEventListener("click", function(){
+  hidden = !hidden; this.setAttribute("aria-pressed", hidden);
+  var b = $("bal"); b.textContent = hidden ? "•••• ₼" : "2,314.80 ₼";
+});
+function toast(m){ var t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(function(){ t.classList.remove("show"); },1800); }
+document.addEventListener("click", function(e){
+  var t = e.target.closest("[data-t]"); if(t) toast(t.getAttribute("data-t"));
+});
+})();
+</script>
+<script src="nav.js" data-tab="main"></script>
+</body>
+</html>
