@@ -327,8 +327,8 @@ var REWARDS = [
 ];
 
 function defaultMissions(){ return [
-  { id:"m1", t:"Pay with your card 3 times", g:3, p:2, r:50,  done:false },
-  { id:"m2", t:"Send a transfer to a friend", g:1, p:1, r:30,  done:false },
+  { id:"m1", t:"Pay with your card 3 times", g:3, p:0, r:50,  done:false },
+  { id:"m2", t:"Send a transfer to a friend", g:1, p:0, r:30,  done:false },
   { id:"m3", t:"Pay a bill or top up your phone", g:1, p:0, r:40, done:false },
   { id:"m4", t:"Review your notification settings", g:1, p:0, r:25, done:false, link:"index.html" }
 ]; }
@@ -348,7 +348,7 @@ function defaults(){
     ],
     roundup:true,
     claimedTotal:0, friends:0, invite:"BIR-"+rid(5),
-    missions:defaultMissions(), vouchers:[],
+    missions:defaultMissions(), mver:2, vouchers:[],
     tickets:[
       { code:"TB-4M7XQ2", type:"restaurant", movie:"Old City Kitchen", when:"Tomorrow, 19:30", seats:4, paid:"20.00 AZN" },
       { code:"BC-7K2M9Q", type:"cinema", movie:"The Last Lighthouse", when:"Today, 20:00", seats:2, paid:"24.00 AZN" }
@@ -361,7 +361,7 @@ function defaults(){
 var S = load();
 try{ var _th = localStorage.getItem("birtheme"); S.theme = _th || "dark"; }catch(e){}
 function load(){
-  try{ var raw = localStorage.getItem(KEY); if(raw){ return Object.assign(defaults(), JSON.parse(raw)); } }catch(e){}
+  try{ var raw = localStorage.getItem(KEY); if(raw){ var o = JSON.parse(raw); if(o.mver !== 2){ o.missions = defaultMissions(); o.mver = 2; } return Object.assign(defaults(), o); } }catch(e){}
   return defaults();
 }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
