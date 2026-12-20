@@ -16,14 +16,25 @@
     bir:      '<path d="M12 2l7 7-7 13L5 9z"/><path d="M5 9h14M9.5 9L12 2l2.5 7"/>',
     payments: '<path d="M4 7a2 2 0 0 1 2-2h11v3"/><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="16.5" cy="13.5" r="1.1"/>',
     history:  '<rect x="4" y="5" width="16" height="16" rx="3.5"/><path d="M8 3v4M16 3v4M4 10h16"/>',
+    market:   '<path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.5L20 8H6.2"/><circle cx="10" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>',
     more:     '<rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/>'
   };
+  // prototype variant: "a" = Birmarket in the bar (no More), "b" = More stays, Birmarket lives in Main services
+  var variant = "b";
+  try {
+    var q = /[?&]v=([ab])\b/.exec(location.search);
+    if (q) localStorage.setItem("bvariant", q[1]);
+    variant = localStorage.getItem("bvariant") || "b";
+  } catch (e) {}
+  var LAST = variant === "a"
+    ? { id: "market", label: "Birmarket", href: "bm.html" }
+    : { id: "more",   label: "More",      href: "profile.html" };
   var ITEMS = [
-    { id: "main",     label: "Main",     demo: true },
+    { id: "main",     label: "Main",     href: "main.html" },
     { id: "bir",      label: "Bir",      demo: true },
     { id: "payments", label: "Payments", demo: true },
     { id: "history",  label: "History",  demo: true },
-    { id: "more",     label: "More",     href: "profile.html" }
+    LAST
   ];
 
   var css = '' +
