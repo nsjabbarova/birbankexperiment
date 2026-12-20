@@ -11,8 +11,8 @@
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 body{min-height:100vh}
 .app{max-width:430px;margin:0 auto;min-height:100vh;position:relative;overflow-x:hidden}
-.glow{position:absolute;inset:0 0 auto 0;height:430px;background:linear-gradient(100deg,#6a6f9c 0%,#78587a 55%,#7e4663 100%);-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 30%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 30%,transparent 100%);pointer-events:none}
-[data-theme="light"] .glow{opacity:.35}
+.glow{position:absolute;inset:0 0 auto 0;height:360px;background:radial-gradient(120% 60% at 100% 0%,#6e4358 0%,transparent 60%),radial-gradient(110% 70% at 0% 0%,#5c5d84 0%,transparent 62%),linear-gradient(100deg,#6a738f 0%,#6c6a7c 45%,#7e6366 100%);-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 66%,rgba(0,0,0,.35) 84%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 66%,rgba(0,0,0,.35) 84%,transparent 100%);pointer-events:none}
+
 .top{position:relative;display:flex;align-items:center;gap:10px;padding:16px 16px 0}
 .av{width:46px;height:46px;border-radius:50%;background:#48484c;color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px;text-decoration:none;flex:none}
 .rb{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(190,175,235,.65);background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;text-decoration:none;position:relative}
