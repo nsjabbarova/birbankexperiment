@@ -17,11 +17,11 @@
 [data-theme="mono"][data-mode="light"]{--glow:none}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{background:#09090c;color:#fff;font-family:Inter,-apple-system,"SF Pro Display",system-ui,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;display:flex;gap:40px;justify-content:center;align-items:flex-start;padding:24px;overflow:hidden}
+body{background:#09090c;color:#fff;font-family:Inter,-apple-system,"SF Pro Display",system-ui,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;display:flex;gap:28px;justify-content:center;align-items:flex-start;padding:24px;overflow:hidden}
 button,select,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}
 .ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
 /* ============ settings panel ============ */
-.panel{width:440px;max-width:100%;height:calc(100vh - 48px);overflow:auto;background:#17171b;border-radius:24px;padding:22px 16px 40px;flex:none;scrollbar-width:thin}
+.panel{width:min(440px,46vw);max-width:100%;height:calc(100vh - 48px);overflow:auto;background:#17171b;border-radius:24px;padding:22px 16px 40px;flex:none;scrollbar-width:thin}
 .panel h1{font-size:22px;text-align:center;margin-bottom:6px}
 .panel .back{display:none}
 .g{margin:20px 10px 8px;font-size:13px;color:#8d8d98;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
@@ -41,7 +41,7 @@ button,select,input{font:inherit;color:inherit}button{border:0;background:none;c
 .note{color:#8d8d98;font-size:13px;margin:10px 12px;line-height:1.4}
 /* ============ phone ============ */
 .stage{display:flex;justify-content:center;align-items:flex-start;flex:none}
-.phone{width:var(--pw);height:min(var(--ph),calc(100vh - 48px));border-radius:46px;background:var(--bg);color:var(--ink);position:relative;overflow:hidden;box-shadow:0 0 0 10px #1a1a1f,0 30px 80px -20px rgba(0,0,0,.8)}
+.phone{width:min(var(--pw),46vw);height:min(var(--ph),calc(100vh - 48px));border-radius:46px;background:var(--bg);color:var(--ink);position:relative;overflow:hidden;box-shadow:0 0 0 10px #1a1a1f,0 30px 80px -20px rgba(0,0,0,.8)}
 .glow{position:absolute;inset:0 0 auto 0;height:62%;background:var(--glow);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent);pointer-events:none}
 .sbar{position:absolute;top:0;left:0;right:0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0;font-weight:700;font-size:15px;z-index:6;pointer-events:none}
 .sbar i{position:absolute;left:50%;top:10px;width:96px;height:28px;background:#000;border-radius:20px;transform:translateX(-50%)}
@@ -97,7 +97,7 @@ button,select,input{font:inherit;color:inherit}button{border:0;background:none;c
 .toast{position:absolute;left:50%;bottom:104px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;transition:.25s;z-index:20;pointer-events:none;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
 .fab{display:none}
 /* narrow screens: phone fills the screen, settings is its own full page */
-@media (max-width:900px){
+@media (max-width:720px){
   body{padding:0;display:block;overflow:auto}
   .stage{display:block}.phone{width:100vw;height:100dvh;border-radius:0;box-shadow:none}.sbar{display:none}.sc{padding-top:14px}.hind{display:none}
   .panel{width:100%;height:100dvh;border-radius:0;display:none;position:fixed;inset:0;z-index:50}
